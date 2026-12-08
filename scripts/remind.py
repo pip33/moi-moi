@@ -1,5 +1,5 @@
 """Send push reminders for tasks marked as reminders when their time comes (Moscow time)."""
-import datetime as dt, json, os, tempfile, urllib.request, urllib.error
+import datetime as dt, json, os, re, tempfile, urllib.request, urllib.error
 from pywebpush import webpush, WebPushException
 
 KEY = "AIzaSyCbFdV-6h2HlYn-cwRo8u9CH40wUSZhcFQ"
@@ -24,18 +24,14 @@ def val(f):
 
 
 def fix_pem(raw):
-    # секрет могли вставить одной строкой или с пробелами: собираем PEM заново
+    """Rebuild a PEM pasted on one line or with spaces. Returns None if no usable key is inside."""
     import re, textwrap
-    m = re.search(r"-----BEGIN ([A-Z ]+)-----", raw)
+    m = re.search(r"-----BEGIN ([A-Z ]+)-----", raw or "")
     label = m.group(1) if m else "PRIVATE KEY"
-    body = re.sub(r"-----(BEGIN|END) [A-Z ]+-----", "", raw)
+    body = re.sub(r"-----(BEGIN|END) [A-Z ]+-----", "", raw or "")
     body = re.sub(r"[^A-Za-z0-9+/=]", "", body)
-    import unicodedata
-    cats = {}
-    for ch in raw:
-        c = "nl" if ch in "\r\n" else ("ascii-" + ("alnum" if ch.isalnum() else repr(ch)) if ord(ch) < 128 else unicodedata.name(ch, hex(ord(ch))))
-        cats[c] = cats.get(c, 0) + 1
-    print(f"key: {len(raw)} chars, begin={bool(m)}, label={label!r}, body={len(body)}, chars={cats}")
+    if len(body) < 100:
+        return None
     return f"-----BEGIN {label}-----\n" + "\n".join(textwrap.wrap(body, 64)) + f"\n-----END {label}-----\n"
 
 
@@ -66,14 +62,22 @@ def main():
     print(f"{len(due)} due, {len(subs)} devices")
     if not due or not subs:
         return
-    pem = tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False)
-    pem.write(fix_pem(os.environ["VAPID_PRIVATE"])); pem.close()
+    raw = os.environ.get("VAPID_PRIVATE", "")
+    pem_text = fix_pem(raw)
+    if pem_text:  # PEM key
+        pem = tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False)
+        pem.write(pem_text); pem.close()
+        vkey = pem.name
+    else:  # short one-line key (base64url of the 32-byte private number)
+        vkey = re.sub(r"[^A-Za-z0-9_-]", "", raw)
+        if len(vkey) != 43:
+            raise SystemExit(f"VAPID_PRIVATE is not a usable key ({len(raw)} chars)")
     for t in due:
         payload = json.dumps({"title": "moi moi", "body": t.get("title", ""), "tag": t["id"]}, ensure_ascii=False)
         for s in subs:
             try:
                 webpush({"endpoint": s["endpoint"], "keys": {"p256dh": s["p256dh"], "auth": s["auth"]}}, payload,
-                        vapid_private_key=pem.name, vapid_claims={"sub": "https://pip33.github.io/moi-moi/"}, ttl=3600)
+                        vapid_private_key=vkey, vapid_claims={"sub": "https://pip33.github.io/moi-moi/"}, ttl=3600)
             except WebPushException as e:
                 code = getattr(e.response, "status_code", None)
                 print("push failed", code)
