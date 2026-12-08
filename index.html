@@ -114,6 +114,29 @@ input[type=text],input[type=date],input[type=time]{width:100%;font:16px Manrope,
 .toast.show{display:flex}.toast button{background:none;border:0;color:var(--pk);font:600 14px Manrope;min-height:36px;cursor:pointer}
 .login{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgba(243,241,240,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.login[hidden]{display:none}.lcard{background:var(--card);border-radius:22px;padding:26px 22px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 40px -20px rgba(60,50,55,.4)}.lcard h3{font:italic 400 34px/1 "Cormorant Garamond",serif;margin:8px 0 6px}.lcard p{font-size:14px;color:var(--mut);margin:0 0 6px}.lcard label{text-align:left}.lcard input{width:100%;font:16px Manrope,sans-serif;background:#f5f3f3;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:46px;margin-bottom:12px}.lcard .btn{width:100%}.lerr{color:var(--seal);font-size:13px;min-height:18px;margin-bottom:6px}
 .nbtn{margin-top:12px;font:400 13px Manrope,sans-serif;background:rgba(255,255,255,.7);border:1px solid var(--pk);color:#9b5469;border-radius:20px;padding:9px 16px;min-height:40px;cursor:pointer}.nbtn[hidden],.nhint[hidden]{display:none}.nhint{margin-top:8px;font-size:13px;color:var(--mut)}
+.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:4px}
+.mo{border:0;background:none;cursor:pointer;display:grid;justify-items:center;gap:4px;padding:10px 0 8px;border-radius:20px;color:var(--mut);font:400 12px Manrope,sans-serif;min-height:44px}
+.mo.on{background:radial-gradient(circle at 50% 35%,#fff,#f6dde4 75%);color:#9b5469;box-shadow:0 6px 16px -10px rgba(217,139,160,.9)}
+.mo img{width:40px;height:40px;transition:transform .4s}.mo.on img{transform:rotate(18deg) scale(1.12)}
+.mf.m1{filter:grayscale(1) brightness(.8) opacity(.5)}.mf.m2{filter:grayscale(.8) hue-rotate(160deg) opacity(.7)}.mf.m3{filter:grayscale(.5) opacity(.85)}.mf.m4{filter:none}.mf.m5{filter:saturate(1.4) drop-shadow(0 0 4px rgba(217,139,160,.7))}
+.feels{margin-top:12px}.feels .chip{font-size:13px;padding:6px 11px;min-height:34px}.feels .chip::before{display:none}
+#dTxt{display:block;width:100%;min-height:224px;resize:vertical;font:italic 400 20px/32px "Cormorant Garamond",Georgia,serif;color:var(--ink);padding:0 14px;border:1px solid var(--line);border-radius:14px;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px) 0 0/100% 32px local,var(--card);box-shadow:0 14px 30px -22px rgba(60,50,55,.45)}
+#dTxt::placeholder{color:#b3adb1}
+.saved{font-size:12px;color:var(--mut);min-height:20px;text-align:right;margin-top:4px}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:6px}
+.mgrid .wh{font-size:11px;color:var(--mut);text-align:center}
+.mc{position:relative;border:0;background:none;cursor:pointer;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;padding:0;max-width:52px;width:100%;justify-self:center;color:var(--ink)}
+.mc b{position:relative;z-index:1;font:400 16px/1 "Cormorant Garamond",serif}
+.mc img{position:absolute;inset:8%;width:84%;height:84%;opacity:.9}
+.mc i{position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--pk2)}
+.mc.on{box-shadow:inset 0 0 0 1.5px var(--pk2)}.mc.td b{color:#9b5469;font-weight:600}
+.mleg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:12px;color:var(--mut)}.mleg span{display:flex;align-items:center;gap:4px}.mleg img{width:16px;height:16px}
+.pe{all:unset;box-sizing:border-box;display:grid;gap:2px;width:100%;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.pe .pd{display:flex;align-items:center;gap:6px;font:italic 400 19px "Cormorant Garamond",serif}.pe .pd img{width:18px;height:18px}
+.pe .px{font-size:14px;color:#5d575b;overflow-wrap:anywhere}
+@media(min-width:900px){.dgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px}.dgrid aside{border-left:1px solid var(--line);padding-left:32px}}
+@media(max-width:899px){.bar a{min-width:0;padding:8px 13px;font-size:19px}}
+@media(max-width:360px){.bar a{padding:8px 9px;font-size:17px}.add{width:48px;height:48px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fall{display:none}}
 </style>
 </head>
@@ -133,7 +156,7 @@ input[type=text],input[type=date],input[type=time]{width:100%;font:16px Manrope,
   <div id="msg"></div>
   <main id="view" style="position:relative;z-index:1"><p class="empty">Зажигаю свечу…</p></main>
 </div></div>
-<nav><div class="bar"><a href="#" id="nDay" class="on">День</a><button class="add" id="addBtn" aria-label="Добавить задачу">+</button><a href="#week" id="nWeek">Неделя</a></div></nav>
+<nav><div class="bar"><a href="#" id="nDay" class="on">День</a><a href="#week" id="nWeek">Неделя</a><button class="add" id="addBtn" aria-label="Добавить задачу">+</button><a href="#diary" id="nDiary">Дневник</a></div></nav>
 
 <div class="ov" id="ov"><form class="sheet" id="fm" autocomplete="off"><h3 id="fh">Новая задача</h3>
   <label class="f" for="fTitle">Что сделать</label><input type="text" id="fTitle" required maxlength="200">
@@ -169,7 +192,9 @@ const dow=s=>(parse(s).getDay()+6)%7;
 const today=()=>ymd(new Date());
 const showT=t=>!t?"":t==="24:00"?"00:00":t;
 const sortKey=t=>(t.time||"99:99");
-let tasks=[],sel=today(),view=location.hash==="#week"?"week":"day",col=null,editing=null,lastDel=null,loaded=false;
+const hv=()=>location.hash==="#week"?"week":location.hash==="#diary"?"diary":"day";
+let diary={};
+let tasks=[],sel=today(),view=hv(),col=null,editing=null,lastDel=null,loaded=false;
 
 function dayTasks(d){return tasks.filter(t=>t.date===d).sort((a,b)=>sortKey(a).localeCompare(sortKey(b))||(a.title||"").localeCompare(b.title||""))}
 function item(t){
@@ -180,11 +205,16 @@ const AFF=["Хорошее уже в пути","Сакура не спешит �
 function head(){
   $("aff").textContent=AFF[(parse(sel).getTime()/864e5|0)%AFF.length];
   const d=parse(sel),isT=sel===today();
-  $("ttl").textContent=view==="week"?"Неделя":isT?"Сегодня":sel===addD(today(),1)?"Завтра":sel===addD(today(),-1)?"Вчера":WDL[dow(sel)][0].toUpperCase()+WDL[dow(sel)].slice(1);
+  $("ttl").textContent=view==="diary"?"Дневник":view==="week"?"Неделя":isT?"Сегодня":sel===addD(today(),1)?"Завтра":sel===addD(today(),-1)?"Вчера":WDL[dow(sel)][0].toUpperCase()+WDL[dow(sel)].slice(1);
   const ws=addD(sel,-dow(sel));
   $("sub").textContent=view==="week"?`${parse(ws).getDate()} ${MON[parse(ws).getMonth()]} – ${parse(addD(ws,6)).getDate()} ${MON[parse(addD(ws,6)).getMonth()]}`:`${WDL[dow(sel)]}, ${d.getDate()} ${MON[d.getMonth()]}`;
   const list=view==="week"?tasks.filter(t=>t.date>=ws&&t.date<=addD(ws,6)):dayTasks(sel);
   const dn=list.filter(t=>t.done).length;
+  if(view==="diary"){$("prog").innerHTML="";$("aff").textContent=sel===today()?"Пара строк для себя, без правил":"Страница из прошлого";
+    $("days").innerHTML=[0,1,2,3,4,5,6].map(i=>{const s=addD(ws,i),e=diary[s];
+      return `<button class="d${s===sel?" on":""}${s===today()?" td":""}" data-d="${s}">${WD[i]}<b>${parse(s).getDate()}</b><span class="dots">${e&&e.mood?`<i class="m"></i>`:e&&e.text?"<i></i>":""}</span></button>`}).join("");
+    $("nDay").classList.remove("on");$("nWeek").classList.remove("on");$("nDiary").classList.add("on");return}
+  $("nDiary").classList.remove("on");
   $("prog").innerHTML=list.map(t=>`<img src="flower.png" alt="" class="${t.done?"on":""}${t.main?" m":""}">`).join("");
   if(list.length)$("sub").textContent+=` · ${dn} из ${list.length}`;
   $("days").innerHTML=[0,1,2,3,4,5,6].map(i=>{const s=addD(ws,i),l=dayTasks(s);
@@ -195,6 +225,8 @@ function render(){
   head();
   const v=$("view");
   if(!loaded){return}
+  if(view==="diary"){renderDiary(v);return}
+  v.dataset.mode="";
   const wide=matchMedia("(min-width:900px)").matches;
   if(view==="week"||wide){
     const ws=addD(sel,-dow(sel));
@@ -204,6 +236,35 @@ function render(){
     v.innerHTML=`<div class="split"><div>${dayHTML()}</div><aside><h2>Эта неделя</h2>${wk}</aside></div>`;return;
   }
   v.innerHTML=dayHTML();
+}
+// diary and mood
+const MOODS=[[1,"тяжело"],[2,"грустно"],[3,"ровно"],[4,"хорошо"],[5,"цвету"]];
+const FEELS=["спокойствие","радость","благодарность","любовь","вдохновение","уверенность","усталость","тревога","грусть","раздражение","одиночество"];
+const MONN=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const dEntry=d=>diary[d]||{};
+async function saveDiary(d,patch){const e={...dEntry(d),...patch,kind:"diary",date:d,updatedAt:new Date().toISOString()};delete e.id;diary[d]=e;return save("zzdiary-"+d,e)}
+let txtTimer=null,txtDate=null,txtVal="";
+function onTxt(){txtDate=sel;txtVal=$("dTxt").value;$("dSaved").textContent="";clearTimeout(txtTimer);txtTimer=setTimeout(flushTxt,900)}
+async function flushTxt(){if(!txtTimer)return;clearTimeout(txtTimer);txtTimer=null;const d=txtDate,v=txtVal;if(v===(dEntry(d).text||""))return;
+  if(await saveDiary(d,{text:v})&&$("dSaved")&&sel===d)$("dSaved").textContent="Сохранено"}
+function moodHTML(){const e=dEntry(sel),f=e.feels||[];
+  return `<h2>Как ты ${sel===today()?"сегодня":"в этот день"}?</h2><div class="moods">${MOODS.map(([n,w])=>`<button type="button" class="mo${e.mood===n?" on":""}" data-mood="${n}" aria-pressed="${e.mood===n}"><img src="flower.png" alt="" class="mf m${n}"><span>${w}</span></button>`).join("")}</div>
+  <div class="chips feels">${FEELS.map(x=>`<button type="button" class="chip${f.includes(x)?" on":""}" data-feel="${x}" style="--c:#f3e4e8">${x}</button>`).join("")}</div>`}
+function monthHTML(){
+  const d=parse(sel),y=d.getFullYear(),m=d.getMonth(),n=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7,k=ymd(d).slice(0,7);
+  let c="";for(let i=0;i<off;i++)c+="<span></span>";
+  for(let i=1;i<=n;i++){const s=ymd(new Date(y,m,i)),e=diary[s];
+    c+=`<button type="button" class="mc${s===sel?" on":""}${s===today()?" td":""}" data-dd="${s}" aria-label="${i} ${MON[m]}">${e&&e.mood?`<img src="flower.png" alt="" class="mf m${e.mood}">`:""}<b>${i}</b>${e&&e.text&&!e.mood?"<i></i>":""}</button>`}
+  const cnt=MOODS.map(([q,w])=>[q,w,Object.values(diary).filter(e=>(e.date||"").slice(0,7)===k&&e.mood===q).length]).filter(x=>x[2]);
+  return `<h2>${MONN[m]} настроений</h2><div class="mgrid">${WD.map(w=>`<span class="wh">${w}</span>`).join("")}${c}</div>${cnt.length?`<div class="mleg">${cnt.map(([q,w,c])=>`<span><img src="flower.png" alt="" class="mf m${q}">${w} · ${c}</span>`).join("")}</div>`:""}`}
+function recentHTML(){const l=Object.values(diary).filter(e=>e.text&&e.text.trim()&&e.date!==sel).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+  return l.length?`<h2>Прошлые записи</h2>${l.map(e=>`<button type="button" class="pe" data-dd="${e.date}"><span class="pd">${e.mood?`<img src="flower.png" alt="" class="mf m${e.mood}">`:""}${parse(e.date).getDate()} ${MON[parse(e.date).getMonth()]}</span><span class="px">${esc(e.text.trim().slice(0,160))}${e.text.trim().length>160?"…":""}</span></button>`).join("")}`:""}
+function renderDiary(v){
+  if(v.dataset.mode!=="diary"||v.dataset.d!==sel){v.dataset.mode="diary";v.dataset.d=sel;
+    v.innerHTML=`<div class="dgrid"><div><div id="dMood"></div><h2>Запись дня</h2><textarea id="dTxt" rows="7" maxlength="20000" placeholder="Что было, что почувствовала, за что благодарна…"></textarea><div class="saved" id="dSaved"></div></div><aside><div id="dMonth"></div><div id="dRecent"></div></aside></div>`;
+    $("dTxt").value=dEntry(sel).text||"";$("dTxt").oninput=onTxt;$("dTxt").onblur=flushTxt;
+  }else if(document.activeElement!==$("dTxt")&&!txtTimer)$("dTxt").value=dEntry(sel).text||"";
+  $("dMood").innerHTML=moodHTML();$("dMonth").innerHTML=monthHTML();$("dRecent").innerHTML=recentHTML();
 }
 function dayHTML(){
   const l=dayTasks(sel),m=l.filter(t=>t.main),r=l.filter(t=>!t.main),timed=r.filter(t=>t.time),free=r.filter(t=>!t.time);
@@ -249,9 +310,12 @@ $("undo").onclick=async()=>{if(lastDel){const t=lastDel;lastDel=null;$("toast").
 
 // navigation
 $("addBtn").onclick=()=>openForm();
-$("days").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;sel=b.dataset.d;if(view==="week")location.hash="";else render()};
-$("pw").onclick=()=>{sel=addD(sel,-7);render()};$("nw").onclick=()=>{sel=addD(sel,7);render()};
+$("days").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;flushTxt();sel=b.dataset.d;if(view==="week")location.hash="";else render()};
+$("pw").onclick=()=>{flushTxt();sel=addD(sel,-7);render()};$("nw").onclick=()=>{flushTxt();sel=addD(sel,7);render()};
 $("view").onclick=async e=>{
+  const mo=e.target.closest("[data-mood]");if(mo){const n=+mo.dataset.mood;saveDiary(sel,{mood:dEntry(sel).mood===n?0:n});render();return}
+  const fe=e.target.closest("[data-feel]");if(fe){const x=fe.dataset.feel,a=dEntry(sel).feels||[];saveDiary(sel,{feels:a.includes(x)?a.filter(y=>y!==x):[...a,x]});render();return}
+  const dd=e.target.closest("[data-dd]");if(dd){flushTxt();sel=dd.dataset.dd;render();return}
   const go=e.target.closest("[data-go]");if(go){sel=go.dataset.go;if(view==="week")location.hash="";else render();return}
   const li=e.target.closest(".t");if(!li)return;const t=tasks.find(x=>x.id===li.dataset.id);if(!t)return;
   if(e.target.closest("[data-ck]")){li.classList.toggle("done");await save(t.id,{...clean(t),done:!t.done})}
@@ -259,10 +323,11 @@ $("view").onclick=async e=>{
 };
 matchMedia("(min-width:900px)").addEventListener("change",()=>render());
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("ov").classList.contains("open"))closeForm();else if((e.key==="n"||e.key==="т")&&!$("ov").classList.contains("open")&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openForm()}});
-addEventListener("hashchange",()=>{view=location.hash==="#week"?"week":"day";render();scrollTo(0,0)});
+addEventListener("hashchange",()=>{flushTxt();view=hv();render();scrollTo(0,0)});
 // a new day while the page stays open
 setInterval(()=>{const n=today();if(n!==window.__lastDay){if(sel===window.__lastDay)sel=n;window.__lastDay=n;render()}},60e3);window.__lastDay=today();
 
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushTxt()});
 render();
 const app=initializeApp(CONFIG);
 const fdb=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
@@ -273,7 +338,11 @@ onAuthStateChanged(auth,u=>{
   $("login").hidden=true;col=collection(fdb,"tasks");setupPush();
   to=setTimeout(()=>{if(!loaded)note("Не удаётся достучаться до задач. Проверь интернет, приложение подхватит их само.")},10000);
   unsub=onSnapshot(col,{includeMetadataChanges:true},snap=>{
-    tasks=snap.docs.map(d=>({id:d.id,...d.data()})).filter(t=>!t.kind);
+    const all=snap.docs.map(d=>({id:d.id,...d.data()}));
+    tasks=all.filter(t=>!t.kind);
+    const nd={};for(const e of all)if(e.kind==="diary"&&e.date)nd[e.date]=e;
+    if(txtTimer&&txtDate)nd[txtDate]={...(nd[txtDate]||{}),text:txtVal};
+    diary=nd;
     if(!snap.metadata.fromCache){clearTimeout(to);note("")}
     loaded=true;render();
   },err=>{clearTimeout(to);loaded=true;note("Связь с задачами прервалась. Обнови страницу чуть позже.");render()});
