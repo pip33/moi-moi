@@ -30,6 +30,7 @@ def fix_pem(raw):
     label = m.group(1) if m else "PRIVATE KEY"
     body = re.sub(r"-----(BEGIN|END) [A-Z ]+-----", "", raw)
     body = re.sub(r"[^A-Za-z0-9+/=]", "", body)
+    print(f"key: {len(raw)} chars, begin={bool(m)}, body={len(body)}")
     return f"-----BEGIN {label}-----\n" + "\n".join(textwrap.wrap(body, 64)) + f"\n-----END {label}-----\n"
 
 
