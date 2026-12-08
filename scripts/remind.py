@@ -23,6 +23,16 @@ def val(f):
     return next(iter(f.values()))
 
 
+def fix_pem(raw):
+    # секрет могли вставить одной строкой или с пробелами: собираем PEM заново
+    import re, textwrap
+    m = re.search(r"-----BEGIN ([A-Z ]+)-----", raw)
+    label = m.group(1) if m else "PRIVATE KEY"
+    body = re.sub(r"-----(BEGIN|END) [A-Z ]+-----", "", raw)
+    body = re.sub(r"[^A-Za-z0-9+/=]", "", body)
+    return f"-----BEGIN {label}-----\n" + "\n".join(textwrap.wrap(body, 64)) + f"\n-----END {label}-----\n"
+
+
 def main():
     tok = call(f"https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key={KEY}",
                {"email": EMAIL, "password": os.environ["MM_PW"], "returnSecureToken": True})["idToken"]
@@ -51,7 +61,7 @@ def main():
     if not due or not subs:
         return
     pem = tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False)
-    pem.write(os.environ["VAPID_PRIVATE"]); pem.close()
+    pem.write(fix_pem(os.environ["VAPID_PRIVATE"])); pem.close()
     for t in due:
         payload = json.dumps({"title": "moi moi", "body": t.get("title", ""), "tag": t["id"]}, ensure_ascii=False)
         for s in subs:
