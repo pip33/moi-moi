@@ -166,8 +166,7 @@ const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
 const dow=s=>(parse(s).getDay()+6)%7;
-// the day turns over at 04:00, so a late night still belongs to the evening before
-const today=()=>ymd(new Date(Date.now()-4*3600e3));
+const today=()=>ymd(new Date());
 const showT=t=>!t?"":t==="24:00"?"00:00":t;
 const sortKey=t=>(t.time||"99:99");
 let tasks=[],sel=today(),view=location.hash==="#week"?"week":"day",col=null,editing=null,lastDel=null,loaded=false;
