@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ecebec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="moi moi">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>moi moi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hushed, airy, poetic; a misty spring morning in an ink painting.
+   IDEA: a Chinese ink-and-wash scroll: fog, a sakura branch drawn in ink, a red seal stamp, petals on water.
+   PICTURE: an ink sakura branch with pink blossoms across the top in fog, petals drifting; progress as blossoms opening.
+   COLOUR and TYPE: mist white and fog grey, blossom pink, ink black, a vermilion seal; Cormorant Garamond light italic, Manrope light.
+   LAYOUT: one phone column under the branch; two columns (day + week) on a computer; frosted bar at the bottom. */
+:root{color-scheme:light;--bg:#f3f1f0;--card:#fbfaf8;--ink:#2f2b2e;--mut:#8c878b;--pk:#f1cdd6;--pk2:#d98ba0;--fog:#d9d7da;--leaf:#a3aea9;--seal:#bf4b43;--line:#e4e0e0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;color:var(--ink)}
+body{font:300 16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100dvh;
+ background:radial-gradient(80% 30% at 20% 0%,#fff,transparent 70%),radial-gradient(60% 40% at 100% 60%,rgba(241,205,214,.35),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(163,174,169,.25),transparent 70%),linear-gradient(#ecebec,var(--bg) 30%)}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 20px calc(env(safe-area-inset-bottom) + 112px)}
+.page{position:relative}
+h1{font:italic 300 clamp(44px,12vw,58px)/1 "Cormorant Garamond",Georgia,serif;margin:30px 0 0;text-wrap:balance;letter-spacing:.3px}
+h2{font:italic 400 23px/1.2 "Cormorant Garamond",serif;margin:26px 0 6px;color:#5d575b;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--fog),transparent)}
+.top{position:relative;min-height:170px}
+.top>div:first-child{position:relative;z-index:1;max-width:62%}
+.top::before{content:"";position:absolute;right:-10%;top:-60px;width:80%;height:240px;background:radial-gradient(closest-side,rgba(246,214,223,.75),rgba(246,214,223,0));pointer-events:none}
+.branch{position:absolute;right:-20px;top:-14px;height:auto;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(200,130,150,.22));animation:sway 9s ease-in-out infinite;transform-origin:95% 10%}
+@keyframes sway{50%{transform:rotate(-1.2deg)}}
+.branch2{display:block;width:72%;margin:26px 0 -10px -24px;transform:scaleX(-1) rotate(-6deg);opacity:.55;pointer-events:none}
+.fall{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fall img{position:absolute;width:16px;opacity:0;animation:fall 16s linear infinite}
+.fall img:nth-child(1){left:78%}.fall img:nth-child(2){left:62%;animation-delay:3s;width:11px}.fall img:nth-child(3){left:90%;animation-delay:6s;width:14px}.fall img:nth-child(4){left:48%;animation-delay:9s;width:10px}.fall img:nth-child(5){left:30%;animation-delay:12s;width:13px}.fall img:nth-child(6){left:70%;animation-delay:14s;width:9px}
+@keyframes fall{0%{top:-20px;opacity:0;transform:translateX(0) rotate(0)}8%{opacity:.85}100%{top:105vh;opacity:0;transform:translateX(-120px) rotate(300deg)}}
+.sub{color:var(--mut);font-size:14px;margin-top:8px}
+.aff{font:italic 400 18px/1.3 "Cormorant Garamond",serif;color:var(--pk2);margin-top:4px}
+.mala{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;min-height:18px;align-items:center}
+.mala img{width:22px;height:22px;filter:grayscale(1) opacity(.3);transition:filter .5s,transform .5s}
+.mala img.on{filter:none;transform:rotate(18deg)}
+.mala img.m{width:28px;height:28px}
+.strip{display:flex;gap:4px;margin:18px -6px 0;align-items:center}
+.strip .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;flex:1}
+.d{border:0;background:none;color:var(--mut);border-radius:50%;aspect-ratio:1;max-width:58px;width:100%;justify-self:center;font:400 11px Manrope,sans-serif;cursor:pointer;display:grid;place-content:center;justify-items:center;gap:0}
+.d b{font:400 21px/1.05 "Cormorant Garamond",serif;color:var(--ink)}
+.d.on{background:radial-gradient(circle,#fff 0 20%,#f6dde4 55%,#efc6d2);color:#9b5469;box-shadow:0 6px 16px -8px rgba(217,139,160,.8)}
+.d.td:not(.on){box-shadow:inset 0 0 0 1px var(--fog)}
+.d .dots{height:5px;display:flex;gap:2px}.d .dots i{width:3px;height:3px;border-radius:50%;background:#aaa4a8}
+.d .dots i.m{background:var(--pk2)}
+.arr{background:none;border:0;color:var(--mut);font:300 26px "Cormorant Garamond";width:28px;height:44px;cursor:pointer;flex:none}
+.main{position:relative;margin-top:22px;border-radius:6px;padding:14px 50px 12px 10px;background:radial-gradient(60% 80% at 90% 100%,rgba(163,174,169,.28),transparent 70%),radial-gradient(50% 60% at 10% 0%,rgba(241,205,214,.45),transparent 70%),var(--card);box-shadow:0 1px 0 #fff inset,0 14px 30px -18px rgba(60,50,55,.45)}
+.main .lbl{position:absolute;right:12px;top:14px;writing-mode:vertical-rl;background:var(--seal);color:#fff3ee;font:600 10px/1 Manrope,sans-serif;letter-spacing:2px;padding:8px 5px;border-radius:2px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+ul{list-style:none;margin:0;padding:0}
+.t{display:grid;grid-template-columns:44px 52px minmax(0,1fr);align-items:start;padding:7px 0;border-bottom:1px solid var(--line)}
+.main .t{border:0;padding:4px 0}
+.ck{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;margin-top:-10px;color:inherit}
+.ck i{width:22px;height:22px;border-radius:50%;border:1px solid #b9b3b7;display:grid;place-items:center;transition:.3s;background:rgba(255,255,255,.6)}
+.done .ck i{background:url(flower.png) center/30px no-repeat;border-color:transparent;transform:rotate(15deg)}
+.tm{font:400 18px/1.45 "Cormorant Garamond",serif;color:#6f686d;white-space:nowrap}
+.bd{cursor:pointer;padding-bottom:2px}
+.tt{font-size:16px;line-height:1.4;overflow-wrap:anywhere;font-weight:400}
+.main .tt{font-size:18px;font-weight:500}
+.done .tt{text-decoration:line-through;text-decoration-color:var(--pk2);color:var(--mut)}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+.tag,.rem{font:400 12px/1 Manrope,sans-serif;padding:4px 9px;border-radius:20px;background:var(--c);color:#4b4549}
+.rem{background:transparent;border:1px solid var(--pk);color:var(--pk2)}
+.empty{color:var(--mut);text-align:center;padding:30px 10px 10px;font:italic 400 22px/1.35 "Cormorant Garamond",serif}
+.empty img{display:block;margin:16px auto 0;width:72px;height:72px}
+.note{background:var(--card);border:1px solid var(--pk);border-radius:14px;padding:10px 14px;font-size:14px;color:#8f4a5f;margin-top:14px}
+.wk{margin-top:6px}
+.wd{padding:10px 0;border-bottom:1px solid var(--line)}
+.wd button.h{all:unset;cursor:pointer;display:flex;justify-content:space-between;width:100%;align-items:baseline;min-height:34px}
+.wd .h b{font:italic 400 22px "Cormorant Garamond",serif}.wd.today .h b{color:var(--pk2)}
+.wd .h span{font-size:12px;color:var(--mut)}
+.wd li{font-size:14px;display:flex;gap:8px;padding:2px 0}
+.wd li .tm{font-size:16px;min-width:42px;line-height:1.3}
+.wd li.done{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--pk2)}
+.wd li.mn{font-weight:500;color:#9b5469}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px}
+.split aside{border-left:1px solid var(--line);padding-left:32px}
+@media(max-width:899px){.top{padding-top:150px;min-height:0}.top>div:first-child{max-width:none}.branch{width:128%;max-width:620px;top:-22px;right:-30px}h1{margin-top:0}}
+@media(min-width:900px){.wrap{max-width:1040px;padding-left:36px;padding-right:36px}.top{min-height:250px}.branch{width:700px;top:-30px;right:-60px}.branch2{width:46%}}
+nav{position:fixed;left:0;right:0;bottom:0;padding:10px 18px calc(env(safe-area-inset-bottom) + 12px);display:flex;justify-content:center;pointer-events:none}
+.bar{pointer-events:auto;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #fff;border-radius:32px;padding:6px;box-shadow:0 12px 30px -12px rgba(60,50,55,.35)}
+.bar a{color:var(--mut);text-decoration:none;font:italic 400 20px "Cormorant Garamond",serif;padding:8px 18px;border-radius:24px;min-width:92px;text-align:center}
+.bar a.on{color:var(--ink);background:#f3e4e8}
+.add{width:54px;height:54px;border-radius:50%;border:0;background:radial-gradient(circle at 40% 35%,#fff,#f4d2db 50%,#e3a3b6);color:var(--ink);font:200 32px/1 Manrope,sans-serif;cursor:pointer;box-shadow:0 6px 18px -6px rgba(217,139,160,.9)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--pk2);outline-offset:2px}
+.ov{position:fixed;inset:0;background:rgba(80,72,78,.3);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.ov.open{display:flex}
+.sheet{position:relative;background:var(--card);border-radius:24px 24px 0 0;width:100%;max-width:560px;padding:22px 20px calc(env(safe-area-inset-bottom) + 18px);max-height:92dvh;overflow:auto;box-shadow:0 -10px 30px rgba(60,50,55,.15)}
+.sheet h3{font:italic 400 32px/1 "Cormorant Garamond",serif;margin:0 0 6px}
+label.f{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+input[type=text],input[type=date],input[type=time]{width:100%;font:16px Manrope,sans-serif;color:var(--ink);background:#f5f3f3;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:46px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:20px;padding:8px 13px;font:400 14px Manrope,sans-serif;cursor:pointer;min-height:38px}
+.chip.on{background:var(--c,var(--pk));border-color:transparent}
+.chip::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,transparent);margin-right:6px;vertical-align:0}
+.tog{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 15px Manrope,sans-serif;cursor:pointer;padding:0 14px}
+.btn.pri{background:var(--ink);color:#fff;border:0}
+.btn.del{flex:none;color:var(--seal);background:none}
+.inst{text-align:center;margin:-90px 0 100px;position:relative}.inst button{font:400 13px Manrope,sans-serif;background:var(--card);border:1px solid var(--pk);color:#9b5469;border-radius:20px;padding:10px 16px;min-height:44px;cursor:pointer}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 96px);background:var(--ink);color:#fff;border-radius:14px;padding:6px 8px 6px 16px;display:none;gap:10px;align-items:center;z-index:10;font-size:14px}
+.toast.show{display:flex}.toast button{background:none;border:0;color:var(--pk);font:600 14px Manrope;min-height:36px;cursor:pointer}
+.login{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgba(243,241,240,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.login[hidden]{display:none}.lcard{background:var(--card);border-radius:22px;padding:26px 22px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 40px -20px rgba(60,50,55,.4)}.lcard h3{font:italic 400 34px/1 "Cormorant Garamond",serif;margin:8px 0 6px}.lcard p{font-size:14px;color:var(--mut);margin:0 0 6px}.lcard label{text-align:left}.lcard input{width:100%;font:16px Manrope,sans-serif;background:#f5f3f3;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:46px;margin-bottom:12px}.lcard .btn{width:100%}.lerr{color:var(--seal);font-size:13px;min-height:18px;margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fall{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="bl" viewBox="-12 -12 24 24"><g><ellipse cx="0" cy="-6" rx="4.2" ry="6"/><ellipse cx="0" cy="-6" rx="4.2" ry="6" transform="rotate(72)"/><ellipse cx="0" cy="-6" rx="4.2" ry="6" transform="rotate(144)"/><ellipse cx="0" cy="-6" rx="4.2" ry="6" transform="rotate(216)"/><ellipse cx="0" cy="-6" rx="4.2" ry="6" transform="rotate(288)"/></g><circle r="2.2" fill="#fff" opacity=".7"/><g fill="#c98a5a"><circle cx="0" cy="-3" r=".7"/><circle cx="2.6" cy="-1" r=".7"/><circle cx="-2.6" cy="-1" r=".7"/><circle cx="1.6" cy="2.4" r=".7"/><circle cx="-1.6" cy="2.4" r=".7"/></g></symbol>
+<symbol id="pet" viewBox="0 0 10 10"><path d="M5 0C9 2 10 6 5 10 0 6 1 2 5 0z"/></symbol>
+</defs></svg>
+<div class="fall" aria-hidden="true"><img src="flower.png" alt=""><img src="flower.png" alt=""><img src="flower.png" alt=""><img src="flower.png" alt=""><img src="flower.png" alt=""><img src="flower.png" alt=""></div>
+<div class="wrap"><div class="page">
+  <div class="top">
+    <div><h1 id="ttl">Сегодня</h1><div class="sub" id="sub"></div><div class="aff" id="aff"></div></div>
+    <img class="branch" src="branch.png" alt="" aria-hidden="true">
+  </div>
+  <div class="mala" id="prog" aria-hidden="true"></div>
+  <div class="strip" id="strip"><button class="arr" id="pw" aria-label="Прошлая неделя">‹</button><div class="days" id="days"></div><button class="arr" id="nw" aria-label="Следующая неделя">›</button></div>
+  <div id="msg"></div>
+  <main id="view" style="position:relative;z-index:1"><p class="empty">Зажигаю свечу…</p></main>
+</div></div>
+<nav><div class="bar"><a href="#" id="nDay" class="on">День</a><button class="add" id="addBtn" aria-label="Добавить задачу">+</button><a href="#week" id="nWeek">Неделя</a></div></nav>
+
+<div class="ov" id="ov"><form class="sheet" id="fm" autocomplete="off"><h3 id="fh">Новая задача</h3>
+  <label class="f" for="fTitle">Что сделать</label><input type="text" id="fTitle" required maxlength="200">
+  <div class="row"><div><label class="f" for="fDate">День</label><input type="date" id="fDate" required></div>
+  <div><label class="f" for="fTime">Время</label><input type="time" id="fTime"></div></div>
+  <label class="f">Сфера</label><div class="chips" id="fArea"></div>
+  <div class="tog"><button type="button" class="chip" id="fMain" style="--c:#f2cbd5">Главное дело</button><button type="button" class="chip" id="fRem" style="--c:#e1e4e8">Напоминалка</button></div>
+  <div class="btns"><button type="button" class="btn del" id="fDel">Удалить</button><button type="button" class="btn" id="fTom">На завтра</button></div>
+  <div class="btns"><button type="button" class="btn" id="fCancel">Отмена</button><button type="submit" class="btn pri">Сохранить</button></div>
+</form></div>
+<div class="inst" id="inst" hidden><button type="button" id="instBtn">Установить приложение</button></div>
+<div class="login" id="login" hidden><form id="lf" class="lcard"><img src="flower.png" alt="" width="72" height="72"><h3>moi moi</h3><p>Введи пароль один раз, дальше приложение будет помнить тебя на этом устройстве.</p><label class="f" for="lp">Пароль</label><input type="password" id="lp" autocomplete="current-password" required><div id="lerr" class="lerr"></div><button class="btn pri" type="submit">Войти</button></form></div>
+<div class="toast" id="toast"><span id="tt"></span><button id="undo" type="button">Вернуть</button></div>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{CONFIG,EMAIL}from"./config.js";
+{
+const AREAS=[["Работа","#e1e4e8"],["Уборка","#dfe6e2"],["Уход","#f7e0e6"],["Тело","#efe2dc"],["Ритуал","#e8e2ee"],["THE NEW ME","#f2cbd5"],["Саморазвитие","#eee8d8"],["Дела","#e8e6e6"]];
+const AC=Object.fromEntries(AREAS);
+const WD=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+const WDL=["понедельник","вторник","среда","четверг","пятница","суббота","воскресенье"];
+const MON=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const dow=s=>(parse(s).getDay()+6)%7;
+// the day turns over at 04:00, so a late night still belongs to the evening before
+const today=()=>ymd(new Date(Date.now()-4*3600e3));
+const showT=t=>!t?"":t==="24:00"?"00:00":t;
+const sortKey=t=>(t.time||"99:99");
+let tasks=[],sel=today(),view=location.hash==="#week"?"week":"day",col=null,editing=null,lastDel=null,loaded=false;
+
+function dayTasks(d){return tasks.filter(t=>t.date===d).sort((a,b)=>sortKey(a).localeCompare(sortKey(b))||(a.title||"").localeCompare(b.title||""))}
+function item(t){
+  const c=AC[t.area];
+  return `<li class="t${t.done?" done":""}" data-id="${esc(t.id)}"><button class="ck" data-ck aria-label="Готово"><i></i></button><div class="tm">${esc(showT(t.time))}</div><div class="bd" data-ed><div class="tt">${esc(t.title)}</div>${(c||t.remind)?`<div class="meta">${c?`<span class="tag" style="--c:${c}">${esc(t.area)}</span>`:""}${t.remind?`<span class="rem">напоминалка</span>`:""}</div>`:""}</div></li>`;
+}
+const AFF=["Хорошее уже в пути","Сакура не спешит и всё равно цветёт","Всё твоё придёт к тебе","Туман рассеется, тропинка останется","Медленно тоже значит вперёд","Ты расцветаешь в своём темпе","Сегодня достаточно сделать главное"];
+function head(){
+  $("aff").textContent=AFF[(parse(sel).getTime()/864e5|0)%AFF.length];
+  const d=parse(sel),isT=sel===today();
+  $("ttl").textContent=view==="week"?"Неделя":isT?"Сегодня":sel===addD(today(),1)?"Завтра":sel===addD(today(),-1)?"Вчера":WDL[dow(sel)][0].toUpperCase()+WDL[dow(sel)].slice(1);
+  const ws=addD(sel,-dow(sel));
+  $("sub").textContent=view==="week"?`${parse(ws).getDate()} ${MON[parse(ws).getMonth()]} – ${parse(addD(ws,6)).getDate()} ${MON[parse(addD(ws,6)).getMonth()]}`:`${WDL[dow(sel)]}, ${d.getDate()} ${MON[d.getMonth()]}`;
+  const list=view==="week"?tasks.filter(t=>t.date>=ws&&t.date<=addD(ws,6)):dayTasks(sel);
+  const dn=list.filter(t=>t.done).length;
+  $("prog").innerHTML=list.map(t=>`<img src="flower.png" alt="" class="${t.done?"on":""}${t.main?" m":""}">`).join("");
+  if(list.length)$("sub").textContent+=` · ${dn} из ${list.length}`;
+  $("days").innerHTML=[0,1,2,3,4,5,6].map(i=>{const s=addD(ws,i),l=dayTasks(s);
+    return `<button class="d${s===sel&&view==="day"?" on":""}${s===today()?" td":""}" data-d="${s}">${WD[i]}<b>${parse(s).getDate()}</b><span class="dots">${l.slice(0,4).map(t=>`<i class="${t.main?"m":""}"></i>`).join("")}</span></button>`}).join("");
+  $("nDay").classList.toggle("on",view==="day");$("nWeek").classList.toggle("on",view==="week");
+}
+function render(){
+  head();
+  const v=$("view");
+  if(!loaded){return}
+  const wide=matchMedia("(min-width:900px)").matches;
+  if(view==="week"||wide){
+    const ws=addD(sel,-dow(sel));
+    const wk=`<div class="wk">${[0,1,2,3,4,5,6].map(i=>{const s=addD(ws,i),l=dayTasks(s),dn=l.filter(t=>t.done).length;
+      return `<section class="wd${s===today()?" today":""}"><button class="h" data-go="${s}"><b>${WDL[i][0].toUpperCase()+WDL[i].slice(1)}, ${parse(s).getDate()}</b><span>${l.length?dn+" из "+l.length:"свободно"}</span></button>${l.length?`<ul>${l.map(t=>`<li class="${t.done?"done":""}${t.main?" mn":""}"><span class="tm">${esc(showT(t.time))}</span><span>${t.main?"✦ ":""}${esc(t.title)}</span></li>`).join("")}</ul>`:""}</section>`}).join("")}</div>`;
+    if(view==="week"){v.innerHTML=wk;return}
+    v.innerHTML=`<div class="split"><div>${dayHTML()}</div><aside><h2>Эта неделя</h2>${wk}</aside></div>`;return;
+  }
+  v.innerHTML=dayHTML();
+}
+function dayHTML(){
+  const l=dayTasks(sel),m=l.filter(t=>t.main),r=l.filter(t=>!t.main),timed=r.filter(t=>t.time),free=r.filter(t=>!t.time);
+  if(!l.length)return `<p class="empty">Тихий день, как утро в тумане.<br>Можно оставить его пустым или добавить одно дело.<img src="flower.png" alt="" aria-hidden="true"></p>`;
+  return (m.length?`<div class="main"><div class="lbl">ГЛАВНОЕ</div><ul>${m.map(item).join("")}</ul></div>`:"")+
+    (timed.length?`<h2>По времени</h2><ul>${timed.map(item).join("")}</ul>`:"")+
+    (free.length?`<h2>В течение дня</h2><ul>${free.map(item).join("")}</ul>`:"");
+}
+function note(s){$("msg").innerHTML=s?`<div class="note">${esc(s)}</div>`:""}
+let tTimer;function toast(s,undo){$("tt").textContent=s;$("undo").style.display=undo?"":"none";$("toast").classList.add("show");clearTimeout(tTimer);tTimer=setTimeout(()=>$("toast").classList.remove("show"),5000)}
+async function save(id,data){
+  if(!col){toast("Нет связи с базой, изменения не сохранятся");return false}
+  try{await setDoc(doc(col,id),data);return true}catch(e){toast(e&&e.code==="quota_exceeded"?"База переполнена":"Не получилось сохранить, попробуй ещё раз");return false}
+}
+const clean=t=>{const{id,...d}=t;return d};
+
+// form
+let fArea="",fMain=false,fRem=false;
+$("fArea").innerHTML=AREAS.map(([n,c])=>`<button type="button" class="chip" data-a="${esc(n)}" style="--c:${c}">${esc(n)}</button>`).join("");
+function paintForm(){for(const b of $("fArea").children)b.classList.toggle("on",b.dataset.a===fArea);$("fMain").classList.toggle("on",fMain);$("fRem").classList.toggle("on",fRem)}
+function openForm(t){
+  editing=t||null;$("fh").textContent=t?"Задача":"Новая задача";
+  $("fTitle").value=t?t.title||"":"";$("fDate").value=t?t.date:sel;$("fTime").value=t?showT(t.time):"";
+  fArea=t?t.area||"":"";fMain=!!(t&&t.main);fRem=!!(t&&t.remind);paintForm();
+  $("fDel").style.display=$("fTom").style.display=t?"":"none";
+  $("ov").classList.add("open");if(!t)setTimeout(()=>$("fTitle").focus(),50);
+}
+const closeForm=()=>{$("ov").classList.remove("open");editing=null};
+$("fArea").onclick=e=>{const b=e.target.closest("[data-a]");if(b){fArea=fArea===b.dataset.a?"":b.dataset.a;paintForm()}};
+$("fMain").onclick=()=>{fMain=!fMain;paintForm()};$("fRem").onclick=()=>{fRem=!fRem;paintForm()};
+$("fCancel").onclick=closeForm;$("ov").onclick=e=>{if(e.target===$("ov"))closeForm()};
+$("fm").onsubmit=async e=>{e.preventDefault();
+  const title=$("fTitle").value.trim();if(!title)return;
+  let time=$("fTime").value;if(time==="00:00")time="24:00";
+  const base=editing?clean(editing):{done:false,createdAt:new Date().toISOString()};
+  const data={...base,title,date:$("fDate").value||sel,time,area:fArea,main:fMain,remind:fRem,updatedAt:new Date().toISOString()};
+  const id=editing?editing.id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  closeForm();if(await save(id,data)&&data.date!==sel){toast(`Добавлено на ${parse(data.date).getDate()} ${MON[parse(data.date).getMonth()]}`)}
+};
+$("fTom").onclick=async()=>{const t=editing;if(!t)return;closeForm();const d=addD(t.date,1);if(await save(t.id,{...clean(t),date:d,done:false}))toast("Перенесено на завтра")};
+$("fDel").onclick=async()=>{const t=editing;if(!t||!col)return;closeForm();try{await deleteDoc(doc(col,t.id));lastDel=t;toast("Задача удалена",true)}catch(e){toast("Не получилось удалить")}};
+$("undo").onclick=async()=>{if(lastDel){const t=lastDel;lastDel=null;$("toast").classList.remove("show");await save(t.id,clean(t))}};
+
+// navigation
+$("addBtn").onclick=()=>openForm();
+$("days").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;sel=b.dataset.d;if(view==="week")location.hash="";else render()};
+$("pw").onclick=()=>{sel=addD(sel,-7);render()};$("nw").onclick=()=>{sel=addD(sel,7);render()};
+$("view").onclick=async e=>{
+  const go=e.target.closest("[data-go]");if(go){sel=go.dataset.go;if(view==="week")location.hash="";else render();return}
+  const li=e.target.closest(".t");if(!li)return;const t=tasks.find(x=>x.id===li.dataset.id);if(!t)return;
+  if(e.target.closest("[data-ck]")){li.classList.toggle("done");await save(t.id,{...clean(t),done:!t.done})}
+  else if(e.target.closest("[data-ed]"))openForm(t);
+};
+matchMedia("(min-width:900px)").addEventListener("change",()=>render());
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("ov").classList.contains("open"))closeForm();else if((e.key==="n"||e.key==="т")&&!$("ov").classList.contains("open")&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openForm()}});
+addEventListener("hashchange",()=>{view=location.hash==="#week"?"week":"day";render();scrollTo(0,0)});
+// a new day while the page stays open
+setInterval(()=>{const n=today();if(n!==window.__lastDay){if(sel===window.__lastDay)sel=n;window.__lastDay=n;render()}},60e3);window.__lastDay=today();
+
+render();
+const app=initializeApp(CONFIG);
+const fdb=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+const auth=getAuth(app);
+let unsub=null,to=null;
+onAuthStateChanged(auth,u=>{
+  if(!u){$("login").hidden=false;if(unsub){unsub();unsub=null}col=null;return}
+  $("login").hidden=true;col=collection(fdb,"tasks");
+  to=setTimeout(()=>{if(!loaded)note("Не удаётся достучаться до задач. Проверь интернет, приложение подхватит их само.")},10000);
+  unsub=onSnapshot(col,{includeMetadataChanges:true},snap=>{
+    tasks=snap.docs.map(d=>({id:d.id,...d.data()}));
+    if(!snap.metadata.fromCache){clearTimeout(to);note("")}
+    loaded=true;render();
+  },err=>{clearTimeout(to);loaded=true;note("Связь с задачами прервалась. Обнови страницу чуть позже.");render()});
+});
+$("lf").onsubmit=async e=>{e.preventDefault();$("lerr").textContent="";
+  try{await signInWithEmailAndPassword(auth,EMAIL,$("lp").value)}catch(err){$("lerr").textContent="Не тот пароль, попробуй ещё раз"}};
+// install as an app
+let deferred=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("inst").hidden=false});
+$("instBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$("inst").hidden=true};
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
