@@ -148,9 +148,9 @@ input[type=text],input[type=date],input[type=time]{width:100%;font:16px Manrope,
 <div class="toast" id="toast"><span id="tt"></span><button id="undo" type="button">Вернуть</button></div>
 
 <script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import{getAuth,onAuthStateChanged,signInWithEmailAndPassword}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{initializeApp}from"./fb/firebase-app.js";
+import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot}from"./fb/firebase-firestore.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword}from"./fb/firebase-auth.js";
 import{CONFIG,EMAIL}from"./config.js";
 {
 const AREAS=[["Работа","#e1e4e8"],["Уборка","#dfe6e2"],["Уход","#f7e0e6"],["Тело","#efe2dc"],["Ритуал","#e8e2ee"],["THE NEW ME","#f2cbd5"],["Саморазвитие","#eee8d8"],["Дела","#e8e6e6"]];
