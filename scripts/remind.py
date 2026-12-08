@@ -30,7 +30,12 @@ def fix_pem(raw):
     label = m.group(1) if m else "PRIVATE KEY"
     body = re.sub(r"-----(BEGIN|END) [A-Z ]+-----", "", raw)
     body = re.sub(r"[^A-Za-z0-9+/=]", "", body)
-    print(f"key: {len(raw)} chars, begin={bool(m)}, body={len(body)}")
+    import unicodedata
+    cats = {}
+    for ch in raw:
+        c = "nl" if ch in "\r\n" else ("ascii-" + ("alnum" if ch.isalnum() else repr(ch)) if ord(ch) < 128 else unicodedata.name(ch, hex(ord(ch))))
+        cats[c] = cats.get(c, 0) + 1
+    print(f"key: {len(raw)} chars, begin={bool(m)}, label={label!r}, body={len(body)}, chars={cats}")
     return f"-----BEGIN {label}-----\n" + "\n".join(textwrap.wrap(body, 64)) + f"\n-----END {label}-----\n"
 
 
