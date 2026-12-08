@@ -77,7 +77,7 @@ def main():
         for s in subs:
             try:
                 webpush({"endpoint": s["endpoint"], "keys": {"p256dh": s["p256dh"], "auth": s["auth"]}}, payload,
-                        vapid_private_key=vkey, vapid_claims={"sub": "https://pip33.github.io/moi-moi/"}, ttl=3600)
+                        vapid_private_key=vkey, vapid_claims={"sub": "https://pip33.github.io"}, ttl=3600)
             except WebPushException as e:
                 code = getattr(e.response, "status_code", None)
                 print("push failed", code)
