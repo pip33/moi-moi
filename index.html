@@ -113,6 +113,7 @@ input[type=text],input[type=date],input[type=time]{width:100%;font:16px Manrope,
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 96px);background:var(--ink);color:#fff;border-radius:14px;padding:6px 8px 6px 16px;display:none;gap:10px;align-items:center;z-index:10;font-size:14px}
 .toast.show{display:flex}.toast button{background:none;border:0;color:var(--pk);font:600 14px Manrope;min-height:36px;cursor:pointer}
 .login{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgba(243,241,240,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.login[hidden]{display:none}.lcard{background:var(--card);border-radius:22px;padding:26px 22px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 40px -20px rgba(60,50,55,.4)}.lcard h3{font:italic 400 34px/1 "Cormorant Garamond",serif;margin:8px 0 6px}.lcard p{font-size:14px;color:var(--mut);margin:0 0 6px}.lcard label{text-align:left}.lcard input{width:100%;font:16px Manrope,sans-serif;background:#f5f3f3;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:46px;margin-bottom:12px}.lcard .btn{width:100%}.lerr{color:var(--seal);font-size:13px;min-height:18px;margin-bottom:6px}
+.nbtn{margin-top:12px;font:400 13px Manrope,sans-serif;background:rgba(255,255,255,.7);border:1px solid var(--pk);color:#9b5469;border-radius:20px;padding:9px 16px;min-height:40px;cursor:pointer}.nbtn[hidden],.nhint[hidden]{display:none}.nhint{margin-top:8px;font-size:13px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fall{display:none}}
 </style>
 </head>
@@ -124,7 +125,7 @@ input[type=text],input[type=date],input[type=time]{width:100%;font:16px Manrope,
 <div class="fall" aria-hidden="true"><img src="flower.png" alt=""><img src="flower.png" alt=""><img src="flower.png" alt=""><img src="flower.png" alt=""><img src="flower.png" alt=""><img src="flower.png" alt=""></div>
 <div class="wrap"><div class="page">
   <div class="top">
-    <div><h1 id="ttl">Сегодня</h1><div class="sub" id="sub"></div><div class="aff" id="aff"></div></div>
+    <div><h1 id="ttl">Сегодня</h1><div class="sub" id="sub"></div><div class="aff" id="aff"></div><button type="button" class="nbtn" id="nbtn" hidden>Включить уведомления</button><div class="nhint" id="nhint" hidden></div></div>
     <img class="branch" src="branch.png" alt="" aria-hidden="true">
   </div>
   <div class="mala" id="prog" aria-hidden="true"></div>
@@ -151,7 +152,7 @@ input[type=text],input[type=date],input[type=time]{width:100%;font:16px Manrope,
 import{initializeApp}from"./fb/firebase-app.js";
 import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot}from"./fb/firebase-firestore.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword}from"./fb/firebase-auth.js";
-import{CONFIG,EMAIL}from"./config.js";
+import{CONFIG,EMAIL,VAPID}from"./config.js";
 {
 const AREAS=[["Работа","#e1e4e8"],["Уборка","#dfe6e2"],["Уход","#f7e0e6"],["Тело","#efe2dc"],["Ритуал","#e8e2ee"],["THE NEW ME","#f2cbd5"],["Саморазвитие","#eee8d8"],["Дела","#e8e6e6"]];
 const AC=Object.fromEntries(AREAS);
@@ -239,7 +240,7 @@ $("fm").onsubmit=async e=>{e.preventDefault();
   const title=$("fTitle").value.trim();if(!title)return;
   let time=$("fTime").value;if(time==="00:00")time="24:00";
   const base=editing?clean(editing):{done:false,createdAt:new Date().toISOString()};
-  const data={...base,title,date:$("fDate").value||sel,time,area:fArea,main:fMain,remind:fRem,updatedAt:new Date().toISOString()};
+  const data={...base,title,date:$("fDate").value||sel,time,area:fArea,main:fMain,remind:fRem,updatedAt:new Date().toISOString(),notified:false};
   const id=editing?editing.id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   closeForm();if(await save(id,data)&&data.date!==sel){toast(`Добавлено на ${parse(data.date).getDate()} ${MON[parse(data.date).getMonth()]}`)}
 };
@@ -270,10 +271,10 @@ const auth=getAuth(app);
 let unsub=null,to=null;
 onAuthStateChanged(auth,u=>{
   if(!u){$("login").hidden=false;if(unsub){unsub();unsub=null}col=null;return}
-  $("login").hidden=true;col=collection(fdb,"tasks");
+  $("login").hidden=true;col=collection(fdb,"tasks");setupPush();
   to=setTimeout(()=>{if(!loaded)note("Не удаётся достучаться до задач. Проверь интернет, приложение подхватит их само.")},10000);
   unsub=onSnapshot(col,{includeMetadataChanges:true},snap=>{
-    tasks=snap.docs.map(d=>({id:d.id,...d.data()}));
+    tasks=snap.docs.map(d=>({id:d.id,...d.data()})).filter(t=>!t.kind);
     if(!snap.metadata.fromCache){clearTimeout(to);note("")}
     loaded=true;render();
   },err=>{clearTimeout(to);loaded=true;note("Связь с задачами прервалась. Обнови страницу чуть позже.");render()});
@@ -285,6 +286,31 @@ let deferred=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("inst").hidden=false});
 $("instBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$("inst").hidden=true};
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+// push notifications for reminders
+const b64u=s=>{const p="=".repeat((4-s.length%4)%4);const b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+async function saveSub(sub){
+  const j=sub.toJSON();const h=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(j.endpoint)))).slice(0,10).map(x=>x.toString(16).padStart(2,"0")).join("");
+  await setDoc(doc(col,"zzsub-"+h),{kind:"sub",endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,device:navigator.userAgent.slice(0,120),createdAt:new Date().toISOString()});
+}
+async function setupPush(){
+  const nb=$("nbtn"),nh=$("nhint");
+  const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  if(!("serviceWorker"in navigator)||!("PushManager"in window)||!("Notification"in window)){
+    if(ios&&!standalone){nh.textContent="Чтобы приходили уведомления, открой moi moi со значка на экране «Домой».";nh.hidden=false}
+    return}
+  const reg=await navigator.serviceWorker.ready;
+  if(Notification.permission==="granted"){
+    try{let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});await saveSub(sub)}catch(e){}
+    return}
+  if(Notification.permission==="denied"){nh.textContent="Уведомления выключены в настройках телефона для moi moi.";nh.hidden=false;return}
+  nb.hidden=false;
+  nb.onclick=async()=>{
+    try{const perm=await Notification.requestPermission();if(perm!=="granted"){nb.hidden=true;return}
+      const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});await saveSub(sub);
+      nb.hidden=true;toast("Уведомления включены")}catch(e){toast("Не получилось включить уведомления")}
+  };
+}
 }
 </script>
 </body>
