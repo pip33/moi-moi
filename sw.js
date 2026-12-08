@@ -1,4 +1,4 @@
-const V="moi-moi-v3";
+const V="moi-moi-v4";
 const SHELL=["./","index.html","config.js","manifest.webmanifest","branch.png","flower.png","icon-192.png","fb/firebase-app.js","fb/firebase-auth.js","fb/firebase-firestore.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
