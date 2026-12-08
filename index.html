@@ -233,7 +233,7 @@ function openForm(t){
 }
 const closeForm=()=>{$("ov").classList.remove("open");editing=null};
 $("fArea").onclick=e=>{const b=e.target.closest("[data-a]");if(b){fArea=fArea===b.dataset.a?"":b.dataset.a;paintForm()}};
-$("fMain").onclick=()=>{fMain=!fMain;paintForm()};$("fRem").onclick=()=>{fRem=!fRem;paintForm()};
+$("fMain").onclick=()=>{fMain=!fMain;paintForm()};$("fRem").onclick=()=>{fRem=!fRem;if(fRem&&!$("fTime").value)$("fTime").value="17:00";paintForm()};
 $("fCancel").onclick=closeForm;$("ov").onclick=e=>{if(e.target===$("ov"))closeForm()};
 $("fm").onsubmit=async e=>{e.preventDefault();
   const title=$("fTitle").value.trim();if(!title)return;

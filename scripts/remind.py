@@ -54,7 +54,7 @@ def main():
     for t in docs:
         if t.get("kind") or not t.get("remind") or t.get("done") or t.get("notified") or not t.get("date"):
             continue
-        hh, mm = (t.get("time") or "12:00").split(":")
+        hh, mm = (t.get("time") or "17:00").split(":")
         y, m, d = map(int, t["date"].split("-"))
         when = dt.datetime(y, m, d, tzinfo=MSK) + dt.timedelta(hours=int(hh), minutes=int(mm))
         if now - WINDOW <= when <= now:
