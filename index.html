@@ -120,9 +120,6 @@ input[type=text],input[type=date],input[type=time]{width:100%;font:16px Manrope,
 .mo img{width:40px;height:40px;transition:transform .4s}.mo.on img{transform:rotate(18deg) scale(1.12)}
 .mf.m1{filter:grayscale(1) brightness(.8) opacity(.5)}.mf.m2{filter:grayscale(.8) hue-rotate(160deg) opacity(.7)}.mf.m3{filter:grayscale(.5) opacity(.85)}.mf.m4{filter:none}.mf.m5{filter:saturate(1.4) drop-shadow(0 0 4px rgba(217,139,160,.7))}
 .feels{margin-top:12px}.feels .chip{font-size:13px;padding:6px 11px;min-height:34px}.feels .chip::before{display:none}
-#dTxt{display:block;width:100%;min-height:224px;resize:vertical;font:italic 400 20px/32px "Cormorant Garamond",Georgia,serif;color:var(--ink);padding:0 14px;border:1px solid var(--line);border-radius:14px;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px) 0 0/100% 32px local,var(--card);box-shadow:0 14px 30px -22px rgba(60,50,55,.45)}
-#dTxt::placeholder{color:#b3adb1}
-.saved{font-size:12px;color:var(--mut);min-height:20px;text-align:right;margin-top:4px}
 .mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:6px}
 .mgrid .wh{font-size:11px;color:var(--mut);text-align:center}
 .mc{position:relative;border:0;background:none;cursor:pointer;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;padding:0;max-width:52px;width:100%;justify-self:center;color:var(--ink)}
@@ -134,6 +131,48 @@ input[type=text],input[type=date],input[type=time]{width:100%;font:16px Manrope,
 .pe{all:unset;box-sizing:border-box;display:grid;gap:2px;width:100%;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .pe .pd{display:flex;align-items:center;gap:6px;font:italic 400 19px "Cormorant Garamond",serif}.pe .pd img{width:18px;height:18px}
 .pe .px{font-size:14px;color:#5d575b;overflow-wrap:anywhere}
+.bwrap{position:relative;margin:4px -20px 0;height:min(74dvh,660px)}
+.board{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;
+ background:radial-gradient(circle,rgba(140,135,139,.28) 1px,transparent 1.5px) calc(50% + var(--bx,0px)) calc(50% + var(--by,0px))/var(--bs,28px) var(--bs,28px),radial-gradient(70% 60% at 30% 30%,rgba(255,255,255,.75),transparent 70%),radial-gradient(60% 50% at 80% 80%,rgba(241,205,214,.35),transparent 70%);
+ -webkit-mask:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent),linear-gradient(transparent,#000 22px,#000 calc(100% - 22px),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent),linear-gradient(transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-composite:intersect}
+.board:active{cursor:grabbing}
+.world{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:0 0}
+.it{position:absolute;transform-origin:50% 50%;cursor:move;touch-action:none}
+.it img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+.it.photo{background:#fffdfb;padding:8px 8px 26px;box-shadow:0 14px 24px -14px rgba(60,50,55,.55),0 1px 2px rgba(60,50,55,.12)}
+.it.photo::before{content:"";position:absolute;left:50%;top:-9px;width:64px;height:20px;transform:translateX(-50%) rotate(-3deg);background:rgba(241,205,214,.75);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.it .ph{aspect-ratio:1;display:grid;place-items:center;font-size:12px;color:var(--mut);background:#f5f1f1}
+.it.emoji{line-height:1;text-align:center}.it.emoji .ec{display:block;filter:drop-shadow(0 4px 6px rgba(120,80,95,.18))}
+.it.text .tc{white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.4em;outline:0;cursor:inherit}
+.it.text .tc[contenteditable=true]{cursor:text;-webkit-user-select:text;user-select:text}
+.it.text .tc:empty::before{content:attr(data-ph);color:#b3adb1}
+.it.s0 .tc{font:italic 400 24px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.it.s1 .tc{font:italic 400 21px/32px "Cormorant Garamond",Georgia,serif;padding:6px 16px 10px;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px) 0 6px/100% 32px,var(--card);box-shadow:0 14px 24px -16px rgba(60,50,55,.5)}
+.it.s1::before{content:"";position:absolute;left:18px;top:-8px;width:54px;height:18px;transform:rotate(-4deg);background:rgba(217,215,218,.8)}
+.it.s2 .tc{font:italic 300 46px/1.05 "Cormorant Garamond",serif;color:var(--pk2)}
+.it.s3 .tc{font:400 14px/1.5 Manrope,sans-serif;padding:12px 14px;background:#f6dde4;color:#5d4a52;border-radius:2px;box-shadow:0 10px 18px -12px rgba(217,139,160,.9)}
+.it.sel{outline:1.5px dashed var(--pk2);outline-offset:8px;z-index:9999!important}
+.hd{display:none;position:absolute;width:34px;height:34px;border-radius:50%;border:1px solid #fff;background:rgba(255,255,255,.96);color:#9b5469;font:500 15px/1 Manrope,sans-serif;box-shadow:0 4px 12px -4px rgba(60,50,55,.45);cursor:pointer;padding:0;place-items:center;transform:scale(var(--inv,1));z-index:2}
+.it.sel .hd{display:grid}
+.hx{left:-26px;top:-26px;color:var(--seal);font-size:20px}.hr{right:-26px;bottom:-26px;cursor:nwse-resize}.hs{right:-26px;top:-26px;font:italic 500 16px "Cormorant Garamond",serif}.hf{left:-26px;bottom:-26px}
+.bempty{position:absolute;inset:0;margin:0;display:grid;place-content:center;text-align:center;color:var(--mut);font:italic 400 22px/1.35 "Cormorant Garamond",serif;pointer-events:none;padding:40px 20px 0}
+.bempty[hidden]{display:none}
+.btool{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:26px;background:rgba(255,255,255,.95);border:1px solid #fff;box-shadow:0 10px 24px -12px rgba(60,50,55,.4);z-index:3;white-space:nowrap}
+.btool button,.bzoom button{border:0;background:none;color:var(--ink);font:400 14px Manrope,sans-serif;min-height:40px;padding:0 12px;border-radius:20px;cursor:pointer}
+.btool button:hover,.bzoom button:hover{background:#f3e4e8}.btool .sq{min-width:40px;padding:0 10px;font-size:17px}
+.bzoom{position:absolute;right:12px;top:66px;display:flex;flex-direction:column;gap:2px;padding:3px;border-radius:22px;background:rgba(255,255,255,.85);z-index:3}
+.bzoom button{min-height:36px;width:36px;padding:0;font-size:18px}
+.bhint{font-size:12px;color:var(--mut);margin:8px 0 0;text-align:center}
+.bwrap.full{position:fixed;inset:0;z-index:8;margin:0;height:auto;background:linear-gradient(#ecebec,var(--bg) 40%)}
+.bwrap.full .board{-webkit-mask:none;mask:none}
+.bwrap.full .btool{top:auto;bottom:calc(env(safe-area-inset-bottom) + 16px)}.bwrap.full .bzoom{top:calc(env(safe-area-inset-top) + 12px)}
+body.boardfull{overflow:hidden}body.boardfull nav{display:none}
+#stk .sheet h3{margin-bottom:10px}
+.stabs{display:flex;gap:6px;margin-bottom:12px}
+.sgrid{display:grid;gap:6px}.sgrid.emo{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}.sgrid.pic{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+.sgrid button{border:0;background:#f7f3f3;border-radius:14px;cursor:pointer;min-height:48px;font-size:28px;padding:4px;display:grid;place-items:center}
+.sgrid.pic button{aspect-ratio:1;padding:6px}.sgrid img{max-width:100%;max-height:100%;object-fit:contain}
+@media(min-width:900px){.bwrap{margin:4px 0 0;height:640px}}
 @media(min-width:900px){.dgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px}.dgrid aside{border-left:1px solid var(--line);padding-left:32px}}
 @media(max-width:899px){.bar a{min-width:0;padding:8px 13px;font-size:19px}}
 @media(max-width:360px){.bar a{padding:8px 9px;font-size:17px}.add{width:48px;height:48px}}
@@ -167,6 +206,7 @@ input[type=text],input[type=date],input[type=time]{width:100%;font:16px Manrope,
   <div class="btns"><button type="button" class="btn del" id="fDel">Удалить</button><button type="button" class="btn" id="fTom">На завтра</button></div>
   <div class="btns"><button type="button" class="btn" id="fCancel">Отмена</button><button type="submit" class="btn pri">Сохранить</button></div>
 </form></div>
+<div class="ov" id="stk"><div class="sheet" role="dialog" aria-label="Стикеры"><h3>Стикеры</h3><div class="stabs" id="stkTabs"><button type="button" class="chip" data-tab="emo">Эмодзи</button><button type="button" class="chip" data-tab="pic">Картинки</button></div><div id="stkGrid" class="sgrid emo"></div><div class="btns"><button type="button" class="btn" data-close>Закрыть</button></div></div></div>
 <div class="inst" id="inst" hidden><button type="button" id="instBtn">Установить приложение</button></div>
 <div class="login" id="login" hidden><form id="lf" class="lcard"><img src="flower.png" alt="" width="72" height="72"><h3>moi moi</h3><p>Введи пароль один раз, дальше приложение будет помнить тебя на этом устройстве.</p><label class="f" for="lp">Пароль</label><input type="password" id="lp" autocomplete="current-password" required><div id="lerr" class="lerr"></div><button class="btn pri" type="submit">Войти</button></form></div>
 <div class="toast" id="toast"><span id="tt"></span><button id="undo" type="button">Вернуть</button></div>
@@ -194,7 +234,7 @@ const showT=t=>!t?"":t==="24:00"?"00:00":t;
 const sortKey=t=>(t.time||"99:99");
 const hv=()=>location.hash==="#week"?"week":location.hash==="#diary"?"diary":"day";
 let diary={};
-let tasks=[],sel=today(),view=hv(),col=null,editing=null,lastDel=null,loaded=false;
+let tasks=[],sel=today(),view=hv(),col=null,editing=null,lastDel=null,loaded=false,undoFn=null;
 
 function dayTasks(d){return tasks.filter(t=>t.date===d).sort((a,b)=>sortKey(a).localeCompare(sortKey(b))||(a.title||"").localeCompare(b.title||""))}
 function item(t){
@@ -210,7 +250,7 @@ function head(){
   $("sub").textContent=view==="week"?`${parse(ws).getDate()} ${MON[parse(ws).getMonth()]} – ${parse(addD(ws,6)).getDate()} ${MON[parse(addD(ws,6)).getMonth()]}`:`${WDL[dow(sel)]}, ${d.getDate()} ${MON[d.getMonth()]}`;
   const list=view==="week"?tasks.filter(t=>t.date>=ws&&t.date<=addD(ws,6)):dayTasks(sel);
   const dn=list.filter(t=>t.done).length;
-  if(view==="diary"){$("prog").innerHTML="";$("aff").textContent=sel===today()?"Пара строк для себя, без правил":"Страница из прошлого";
+  if(view==="diary"){$("prog").innerHTML="";$("aff").textContent=sel===today()?"Твоя страница без краёв":"Страница из прошлого";
     $("days").innerHTML=[0,1,2,3,4,5,6].map(i=>{const s=addD(ws,i),e=diary[s];
       return `<button class="d${s===sel?" on":""}${s===today()?" td":""}" data-d="${s}">${WD[i]}<b>${parse(s).getDate()}</b><span class="dots">${e&&e.mood?`<i class="m"></i>`:e&&e.text?"<i></i>":""}</span></button>`}).join("");
     $("nDay").classList.remove("on");$("nWeek").classList.remove("on");$("nDiary").classList.add("on");return}
@@ -243,10 +283,6 @@ const FEELS=["спокойствие","радость","благодарност
 const MONN=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
 const dEntry=d=>diary[d]||{};
 async function saveDiary(d,patch){const e={...dEntry(d),...patch,kind:"diary",date:d,updatedAt:new Date().toISOString()};delete e.id;diary[d]=e;return save("zzdiary-"+d,e)}
-let txtTimer=null,txtDate=null,txtVal="";
-function onTxt(){txtDate=sel;txtVal=$("dTxt").value;$("dSaved").textContent="";clearTimeout(txtTimer);txtTimer=setTimeout(flushTxt,900)}
-async function flushTxt(){if(!txtTimer)return;clearTimeout(txtTimer);txtTimer=null;const d=txtDate,v=txtVal;if(v===(dEntry(d).text||""))return;
-  if(await saveDiary(d,{text:v})&&$("dSaved")&&sel===d)$("dSaved").textContent="Сохранено"}
 function moodHTML(){const e=dEntry(sel),f=e.feels||[];
   return `<h2>Как ты ${sel===today()?"сегодня":"в этот день"}?</h2><div class="moods">${MOODS.map(([n,w])=>`<button type="button" class="mo${e.mood===n?" on":""}" data-mood="${n}" aria-pressed="${e.mood===n}"><img src="flower.png" alt="" class="mf m${n}"><span>${w}</span></button>`).join("")}</div>
   <div class="chips feels">${FEELS.map(x=>`<button type="button" class="chip${f.includes(x)?" on":""}" data-feel="${x}" style="--c:#f3e4e8">${x}</button>`).join("")}</div>`}
@@ -259,13 +295,139 @@ function monthHTML(){
   return `<h2>${MONN[m]} настроений</h2><div class="mgrid">${WD.map(w=>`<span class="wh">${w}</span>`).join("")}${c}</div>${cnt.length?`<div class="mleg">${cnt.map(([q,w,c])=>`<span><img src="flower.png" alt="" class="mf m${q}">${w} · ${c}</span>`).join("")}</div>`:""}`}
 function recentHTML(){const l=Object.values(diary).filter(e=>e.text&&e.text.trim()&&e.date!==sel).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
   return l.length?`<h2>Прошлые записи</h2>${l.map(e=>`<button type="button" class="pe" data-dd="${e.date}"><span class="pd">${e.mood?`<img src="flower.png" alt="" class="mf m${e.mood}">`:""}${parse(e.date).getDate()} ${MON[parse(e.date).getMonth()]}</span><span class="px">${esc(e.text.trim().slice(0,160))}${e.text.trim().length>160?"…":""}</span></button>`).join("")}`:""}
+// diary board: a borderless canvas per day where she places notes, photos and stickers
+const EMO=["🌸","🕯️","🌙","✨","🖤","🤍","🍷","🎀","🦋","📖","☕","🌹","💋","🔮","🪞","🍓","🫧","🌷","⭐","💌","🧸","🍰","🌿","🍵","🕊️","💫","🌕","🥀","🎧","📷","🩰","💄","🍒","🐚","🫶","💭"];
+const STK=["stickers/svecha.webp","stickers/svecha2.webp","stickers/sakura.webp","stickers/luna.webp","stickers/chai.webp","stickers/duhi.webp","stickers/roza.webp","stickers/babochka.webp","stickers/kniga.webp","stickers/zerkalo.webp","stickers/bant.webp","stickers/klubnika.webp","stickers/vino.webp","flower.png","branch.png"];
+const TSTY=4;
+let dimgs={};
+const B={d:null,items:[],tx:0,ty:0,s:1,sel:null,ptrs:new Map(),mode:null,st:null,edit:null,timer:null,dirty:false,moved:false,wasSel:false};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const canon=v=>JSON.stringify(v,(k,x)=>x&&typeof x==="object"&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(q=>[q,x[q]])):x);
+const bEl=()=>$("board"),wEl=()=>$("world");
+function startItems(e){
+  let l=Array.isArray(e.board)?e.board.map(x=>({...x})):[];
+  const t=(e.text||"").trim();
+  if(t&&t!==(e.btext||"").trim()&&!l.some(x=>x.k==="text"&&(x.text||"").trim()===t))
+    l.push({id:uid(),k:"text",x:-150,y:-60-(l.length?120:0),w:300,r:-1,z:l.length+1,text:e.text,st:1});
+  return l}
+function boardText(){return B.items.filter(x=>x.k==="text"&&(x.text||"").trim()).sort((a,b)=>a.y-b.y).map(x=>x.text.trim()).join("\n\n")}
+function queueSave(){B.dirty=true;clearTimeout(B.timer);B.timer=setTimeout(flushBoard,700)}
+async function flushBoard(){if(!B.dirty||!B.d)return;clearTimeout(B.timer);B.dirty=false;const t=boardText(),bd=B.items.map(x=>({...x}));B.last=canon(bd);
+  await saveDiary(B.d,{board:bd,text:t,btext:t})}
+const flushTxt=flushBoard;
+function src(it){return it.img&&it.img.startsWith("zzdimg-")?dimgs[it.img]||"":it.img}
+function itemHTML(it){
+  const h=`<button type="button" class="hd hx" data-h="del" aria-label="Убрать">×</button><button type="button" class="hd hr" data-h="rot" aria-label="Повернуть и изменить размер">↻</button>${it.k==="text"?`<button type="button" class="hd hs" data-h="sty" aria-label="Другой стиль">Aa</button>`:""}<button type="button" class="hd hf" data-h="front" aria-label="Наверх">⇡</button>`;
+  if(it.k==="text")return `<div class="tc" data-ph="Напиши что-нибудь…">${esc(it.text||"")}</div>${h}`;
+  if(it.k==="emoji")return `<span class="ec">${esc(it.text)}</span>${h}`;
+  const s=src(it);return (s?`<img src="${esc(s)}" alt="" draggable="false">`:`<div class="ph">картинка грузится…</div>`)+h}
+function place(el,it){el.style.left=it.x+"px";el.style.top=it.y+"px";el.style.width=it.w+"px";el.style.zIndex=it.z||1;el.style.transform=`rotate(${it.r||0}deg)`;if(it.k==="emoji")el.style.fontSize=it.w*.82+"px"}
+function cls(it){return `it ${it.k}${it.k==="text"?" s"+(it.st||0):""}${it.k==="img"&&it.ph?" photo":""}${B.sel===it.id?" sel":""}`}
+function drawItems(){const w=wEl();if(!w)return;
+  w.innerHTML=B.items.map(it=>`<div class="${cls(it)}" data-id="${esc(it.id)}">${itemHTML(it)}</div>`).join("");
+  for(const el of w.children)place(el,B.items.find(x=>x.id===el.dataset.id));
+  $("bEmpty").hidden=B.items.length>0;B.miss=B.items.some(x=>x.k==="img"&&!src(x))}
+function view2(){const w=wEl(),b=bEl();if(!w)return;w.style.transform=`translate(${B.tx}px,${B.ty}px) scale(${B.s})`;w.style.setProperty("--inv",1/B.s);
+  b.style.setProperty("--bx",B.tx+"px");b.style.setProperty("--by",B.ty+"px");b.style.setProperty("--bs",28*B.s+"px")}
+function fit(){const b=bEl(),w=wEl();if(!b)return;B.tx=0;B.ty=0;B.s=1;
+  if(B.items.length){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const el of w.children){x0=Math.min(x0,el.offsetLeft);y0=Math.min(y0,el.offsetTop);x1=Math.max(x1,el.offsetLeft+el.offsetWidth);y1=Math.max(y1,el.offsetTop+el.offsetHeight)}
+    const W=b.clientWidth-48,H=b.clientHeight-110;B.s=Math.max(.25,Math.min(1,W/(x1-x0),H/(y1-y0)));B.tx=-(x0+x1)/2*B.s;B.ty=-(y0+y1)/2*B.s+28}
+  view2()}
+function selectIt(id){B.sel=id;for(const el of wEl().children)el.classList.toggle("sel",el.dataset.id===id)}
+function toWorld(cx,cy){const r=bEl().getBoundingClientRect();return{x:(cx-r.left-r.width/2-B.tx)/B.s,y:(cy-r.top-r.height/2-B.ty)/B.s}}
+function freeSpot(c,w,h){const rs=[...wEl().children].map(el=>({x:el.offsetLeft,y:el.offsetTop,w:el.offsetWidth,h:el.offsetHeight}));
+  const st=Math.max(60,Math.min(160,w*.7));
+  for(let ring=0;ring<6;ring++)for(let i=0;i<Math.max(1,ring*8);i++){const a=i/Math.max(1,ring*8)*Math.PI*2-Math.PI/2,x=c.x-w/2+Math.cos(a)*ring*st,y=c.y-h/2+Math.sin(a)*ring*st*.8;
+    if(!rs.some(r=>x<r.x+r.w+12&&x+w+12>r.x&&y<r.y+r.h+12&&y+h+12>r.y))return{x:Math.round(x),y:Math.round(y)}}
+  return{x:Math.round(c.x-w/2+Math.random()*60-30),y:Math.round(c.y-h/2+Math.random()*60-30)}}
+function addItem(it){const r=bEl().getBoundingClientRect(),c=toWorld(r.left+r.width/2,r.top+r.height/2+20),p=freeSpot(c,it.w,it.k==="text"?60:it.w);
+  it={id:uid(),...p,r:Math.round(Math.random()*8-4),z:Math.max(0,...B.items.map(x=>x.z||0))+1,...it};
+  B.items.push(it);B.sel=it.id;drawItems();queueSave();return it}
+function editText(id){const el=wEl().querySelector(`[data-id="${CSS.escape(id)}"] .tc`);if(!el)return;B.edit=id;el.contentEditable="true";el.focus();
+  const rg=document.createRange();rg.selectNodeContents(el);rg.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(rg);
+  el.onblur=()=>{el.contentEditable="false";B.edit=null;const it=B.items.find(x=>x.id===id);if(!it)return;const v=el.innerText.replace(/\n$/,"");
+    if(!v.trim()){B.items=B.items.filter(x=>x!==it);drawItems()}else it.text=v;queueSave()}}
+let bUndo=null;
+function delItem(id){const it=B.items.find(x=>x.id===id);if(!it)return;B.items=B.items.filter(x=>x!==it);B.sel=null;drawItems();queueSave();
+  const d=B.d;bUndo=()=>{if(B.d===d){B.items.push(it);drawItems();queueSave()}};
+  if(it.k==="img"&&it.img&&it.img.startsWith("zzdimg-"))setTimeout(()=>{if(B.d===d&&B.items.includes(it))return;if(!(diary[d]?.board||[]).some(x=>x.img===it.img)&&col)deleteDoc(doc(col,it.img)).catch(()=>{})},9000);
+  undoFn=()=>{bUndo&&bUndo();bUndo=null};toast("Убрано с доски",true)}
+function onDown(e){
+  if(B.edit&&e.target.closest(".tc[contenteditable=true]"))return;
+  if(B.edit)document.activeElement.blur();
+  const b=bEl();b.setPointerCapture(e.pointerId);B.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const p=[...B.ptrs.values()];
+  if(p.length===2){const it=B.mode==="drag"?B.items.find(x=>x.id===B.sel):null;
+    const dx=p[1].x-p[0].x,dy=p[1].y-p[0].y,mid=toWorld((p[0].x+p[1].x)/2,(p[0].y+p[1].y)/2);
+    B.st={d:Math.hypot(dx,dy),a:Math.atan2(dy,dx),s:B.s,mid,it,w:it&&it.w,r:it&&(it.r||0),x:it&&it.x,y:it&&it.y};B.mode=it?"ipinch":"pinch";B.moved=true;return}
+  if(p.length>2)return;
+  const h=e.target.closest("[data-h]"),el=e.target.closest(".it"),it=el&&B.items.find(x=>x.id===el.dataset.id);
+  B.moved=false;
+  if(h&&it){const a=h.dataset.h;
+    if(a==="del"){B.ptrs.delete(e.pointerId);delItem(it.id);return}
+    if(a==="sty"){it.st=((it.st||0)+1)%TSTY;el.className=cls(it);queueSave();B.ptrs.delete(e.pointerId);return}
+    if(a==="front"){it.z=Math.max(...B.items.map(x=>x.z||0))+1;place(el,it);queueSave();B.ptrs.delete(e.pointerId);return}
+    const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    B.st={cx,cy,a:Math.atan2(e.clientY-cy,e.clientX-cx),d:Math.hypot(e.clientX-cx,e.clientY-cy),w:it.w,r:it.r||0,x:it.x,y:it.y,it,el};B.mode="rot";return}
+  if(it){B.wasSel=B.sel===it.id;selectIt(it.id);B.st={px:e.clientX,py:e.clientY,x:it.x,y:it.y,it,el};B.mode="drag";return}
+  selectIt(null);B.st={px:e.clientX,py:e.clientY,tx:B.tx,ty:B.ty};B.mode="pan"}
+function onMove(e){if(!B.ptrs.has(e.pointerId))return;B.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});const S=B.st;if(!S)return;
+  if(B.mode==="pan"){B.tx=S.tx+e.clientX-S.px;B.ty=S.ty+e.clientY-S.py;if(Math.abs(e.clientX-S.px)+Math.abs(e.clientY-S.py)>4)B.moved=true;view2();return}
+  if(B.mode==="drag"){const dx=(e.clientX-S.px)/B.s,dy=(e.clientY-S.py)/B.s;if(Math.abs(dx)+Math.abs(dy)>3/B.s)B.moved=true;if(!B.moved)return;S.it.x=Math.round(S.x+dx);S.it.y=Math.round(S.y+dy);place(S.el,S.it);return}
+  if(B.mode==="rot"){const a=Math.atan2(e.clientY-S.cy,e.clientX-S.cx),d=Math.hypot(e.clientX-S.cx,e.clientY-S.cy);B.moved=true;
+    const w=Math.max(36,Math.min(1400,S.w*d/S.d));S.it.w=Math.round(w);S.it.r=Math.round(S.r+(a-S.a)*180/Math.PI);
+    const h=S.el.offsetHeight*(w/S.el.offsetWidth);S.it.x=Math.round(S.x+S.w/2-w/2);S.it.y=Math.round(S.y+(S.el.offsetHeight-h)/2);place(S.el,S.it);return}
+  const p=[...B.ptrs.values()];if(p.length<2)return;const dx=p[1].x-p[0].x,dy=p[1].y-p[0].y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
+  if(B.mode==="pinch"){const ns=Math.max(.2,Math.min(4,S.s*d/S.d)),r=bEl().getBoundingClientRect(),mx=(p[0].x+p[1].x)/2-r.left-r.width/2,my=(p[0].y+p[1].y)/2-r.top-r.height/2;
+    B.s=ns;B.tx=mx-S.mid.x*ns;B.ty=my-S.mid.y*ns;view2();return}
+  if(B.mode==="ipinch"){const it=S.it,el=wEl().querySelector(`[data-id="${CSS.escape(it.id)}"]`),w=Math.max(36,Math.min(1400,S.w*d/S.d)),h0=el.offsetHeight/el.offsetWidth;
+    it.w=Math.round(w);it.r=Math.round(S.r+(a-S.a)*180/Math.PI);it.x=Math.round(S.x+S.w/2-w/2);it.y=Math.round(S.y+(S.w-w)*h0/2);place(el,it)}}
+function onUp(e){if(!B.ptrs.has(e.pointerId))return;B.ptrs.delete(e.pointerId);
+  if(B.ptrs.size===1&&(B.mode==="pinch"||B.mode==="ipinch")){const[q]=[...B.ptrs.values()];B.st={px:q.x,py:q.y,tx:B.tx,ty:B.ty};B.mode="pan";queueSave();return}
+  if(B.ptrs.size)return;const m=B.mode,S=B.st;B.mode=null;B.st=null;
+  if(m==="drag"&&!B.moved&&S.it.k==="text"&&B.wasSel){editText(S.it.id);return}
+  if(B.moved&&m!=="pan")queueSave()}
+function onWheel(e){e.preventDefault();const r=bEl().getBoundingClientRect();
+  if(e.ctrlKey||e.metaKey){const c=toWorld(e.clientX,e.clientY),ns=Math.max(.2,Math.min(4,B.s*Math.exp(-e.deltaY*.01)));B.s=ns;B.tx=e.clientX-r.left-r.width/2-c.x*ns;B.ty=e.clientY-r.top-r.height/2-c.y*ns}
+  else{B.tx-=e.deltaX;B.ty-=e.deltaY}view2()}
+function zoomBy(f){const ns=Math.max(.2,Math.min(4,B.s*f));B.tx*=ns/B.s;B.ty*=ns/B.s;B.s=ns;view2()}
+async function addPhoto(file){if(!file||!col)return;toast("Добавляю фото…");
+  try{const bm=await createImageBitmap(file);let m=1100,data;
+    for(let i=0;i<4;i++){const k=Math.min(1,m/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);
+      c.getContext("2d").drawImage(bm,0,0,c.width,c.height);data=c.toDataURL("image/jpeg",.8);if(data.length<700000)break;m*=.75}
+    const id="zzdimg-"+uid();dimgs[id]=data;
+    if(!await save(id,{kind:"dimg",date:B.d,data,createdAt:new Date().toISOString()}))return;
+    addItem({k:"img",img:id,w:230,ph:true});$("toast").classList.remove("show")}catch(err){toast("Не получилось добавить фото")}}
+function openStk(tab){$("stk").classList.add("open");paintStk(tab||"emo")}
+function paintStk(tab){$("stkTabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  $("stkGrid").className="sgrid "+tab;
+  $("stkGrid").innerHTML=tab==="emo"?EMO.map(x=>`<button type="button" data-emo="${x}">${x}</button>`).join(""):STK.map(x=>`<button type="button" data-stk="${x}"><img src="${x}" alt="" loading="lazy"></button>`).join("")}
+function bindBoard(){const b=bEl();
+  b.addEventListener("pointerdown",onDown);b.addEventListener("pointermove",onMove);b.addEventListener("pointerup",onUp);b.addEventListener("pointercancel",onUp);
+  b.addEventListener("wheel",onWheel,{passive:false});
+  b.addEventListener("dblclick",e=>{const el=e.target.closest(".it.text");if(el)editText(el.dataset.id)});
+  $("bText").onclick=()=>{const it=addItem({k:"text",w:240,text:"",st:1});editText(it.id)};
+  $("bPhoto").onclick=()=>$("bFile").click();$("bFile").onchange=e=>{addPhoto(e.target.files[0]);e.target.value=""};
+  $("bStk").onclick=()=>openStk();
+  $("bFull").onclick=()=>{const w=$("bwrap"),on=!w.classList.contains("full");w.classList.toggle("full",on);document.body.classList.toggle("boardfull",on);$("bFull").textContent=on?"Готово":"⤢";$("bFull").setAttribute("aria-label",on?"Свернуть доску":"Доска на весь экран");setTimeout(fit,30)};
+  $("bFit").onclick=fit;$("bIn").onclick=()=>zoomBy(1.25);$("bOut").onclick=()=>zoomBy(.8)}
 function renderDiary(v){
-  if(v.dataset.mode!=="diary"||v.dataset.d!==sel){v.dataset.mode="diary";v.dataset.d=sel;
-    v.innerHTML=`<div class="dgrid"><div><div id="dMood"></div><h2>Запись дня</h2><textarea id="dTxt" rows="7" maxlength="20000" placeholder="Что было, что почувствовала, за что благодарна…"></textarea><div class="saved" id="dSaved"></div></div><aside><div id="dMonth"></div><div id="dRecent"></div></aside></div>`;
-    $("dTxt").value=dEntry(sel).text||"";$("dTxt").oninput=onTxt;$("dTxt").onblur=flushTxt;
-  }else if(document.activeElement!==$("dTxt")&&!txtTimer)$("dTxt").value=dEntry(sel).text||"";
+  if(v.dataset.mode!=="diary"||v.dataset.d!==sel){flushBoard();v.dataset.mode="diary";v.dataset.d=sel;
+    v.innerHTML=`<div class="dgrid"><div>
+    <div class="bwrap" id="bwrap"><div class="board" id="board"><div class="world" id="world"></div><p class="bempty" id="bEmpty">Пустая страница без краёв.<br>Добавь слова, фото или стикеры<br>и расставь их как хочется.</p></div>
+    <div class="btool"><button type="button" id="bText">Аа текст</button><button type="button" id="bPhoto">Фото</button><button type="button" id="bStk">Стикеры</button><button type="button" id="bFull" class="sq" aria-label="Доска на весь экран">⤢</button></div>
+    <div class="bzoom"><button type="button" id="bIn" aria-label="Крупнее">+</button><button type="button" id="bOut" aria-label="Мельче">−</button><button type="button" id="bFit" aria-label="Показать всё">◎</button></div>
+    <input type="file" id="bFile" accept="image/*" hidden></div>
+    <p class="bhint">Двигай пальцем, крути и меняй размер за ↻ или двумя пальцами, нажми на текст ещё раз, чтобы писать.</p><div id="dMood"></div></div><aside><div id="dMonth"></div><div id="dRecent"></div></aside></div>`;
+    B.d=sel;B.sel=null;B.items=startItems(dEntry(sel));B.last=canon(dEntry(sel).board||null);drawItems();bindBoard();requestAnimationFrame(fit);
+  }else if(!B.mode&&!B.edit&&!B.dirty){const e=dEntry(sel),j=canon(e.board||null);if(j!==B.last||B.miss){B.last=j;B.items=startItems(e);if(B.sel&&!B.items.some(x=>x.id===B.sel))B.sel=null;drawItems()}}
   $("dMood").innerHTML=moodHTML();$("dMonth").innerHTML=monthHTML();$("dRecent").innerHTML=recentHTML();
 }
+$("stk").onclick=e=>{if(e.target===$("stk")||e.target.closest("[data-close]")){$("stk").classList.remove("open");return}
+  const t=e.target.closest("[data-tab]");if(t){paintStk(t.dataset.tab);return}
+  const em=e.target.closest("[data-emo]");if(em){$("stk").classList.remove("open");addItem({k:"emoji",text:em.dataset.emo,w:70});return}
+  const s=e.target.closest("[data-stk]");if(s){$("stk").classList.remove("open");addItem({k:"img",img:s.dataset.stk,w:s.dataset.stk==="branch.png"?320:170})}};
+addEventListener("keydown",e=>{if(view==="diary"&&B.sel&&!B.edit&&(e.key==="Delete"||e.key==="Backspace")&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();delItem(B.sel)}});
 function dayHTML(){
   const l=dayTasks(sel),m=l.filter(t=>t.main),r=l.filter(t=>!t.main),timed=r.filter(t=>t.time),free=r.filter(t=>!t.time);
   if(!l.length)return `<p class="empty">Тихий день, как утро в тумане.<br>Можно оставить его пустым или добавить одно дело.<img src="flower.png" alt="" aria-hidden="true"></p>`;
@@ -305,8 +467,8 @@ $("fm").onsubmit=async e=>{e.preventDefault();
   closeForm();if(await save(id,data)&&data.date!==sel){toast(`Добавлено на ${parse(data.date).getDate()} ${MON[parse(data.date).getMonth()]}`)}
 };
 $("fTom").onclick=async()=>{const t=editing;if(!t)return;closeForm();const d=addD(t.date,1);if(await save(t.id,{...clean(t),date:d,done:false}))toast("Перенесено на завтра")};
-$("fDel").onclick=async()=>{const t=editing;if(!t||!col)return;closeForm();try{await deleteDoc(doc(col,t.id));lastDel=t;toast("Задача удалена",true)}catch(e){toast("Не получилось удалить")}};
-$("undo").onclick=async()=>{if(lastDel){const t=lastDel;lastDel=null;$("toast").classList.remove("show");await save(t.id,clean(t))}};
+$("fDel").onclick=async()=>{const t=editing;if(!t||!col)return;closeForm();try{await deleteDoc(doc(col,t.id));lastDel=t;undoFn=async()=>{if(lastDel){const t=lastDel;lastDel=null;await save(t.id,clean(t))}};toast("Задача удалена",true)}catch(e){toast("Не получилось удалить")}};
+$("undo").onclick=()=>{$("toast").classList.remove("show");const f=undoFn;undoFn=null;f&&f()};
 
 // navigation
 $("addBtn").onclick=()=>openForm();
@@ -341,7 +503,8 @@ onAuthStateChanged(auth,u=>{
     const all=snap.docs.map(d=>({id:d.id,...d.data()}));
     tasks=all.filter(t=>!t.kind);
     const nd={};for(const e of all)if(e.kind==="diary"&&e.date)nd[e.date]=e;
-    if(txtTimer&&txtDate)nd[txtDate]={...(nd[txtDate]||{}),text:txtVal};
+    const ni={};for(const e of all)if(e.kind==="dimg")ni[e.id]=e.data;dimgs=ni;
+    if(B.dirty&&B.d)nd[B.d]={...(nd[B.d]||{}),board:B.items};
     diary=nd;
     if(!snap.metadata.fromCache){clearTimeout(to);note("")}
     loaded=true;render();
