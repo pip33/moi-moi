@@ -174,8 +174,40 @@ body.boardfull{overflow:hidden}body.boardfull nav{display:none}
 .sgrid.pic button{aspect-ratio:1;padding:6px}.sgrid img{max-width:100%;max-height:100%;object-fit:contain}
 @media(min-width:900px){.bwrap{margin:4px 0 0;height:640px}}
 @media(min-width:900px){.dgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px}.dgrid aside{border-left:1px solid var(--line);padding-left:32px}}
-@media(max-width:899px){.bar a{min-width:0;padding:8px 13px;font-size:19px}}
-@media(max-width:360px){.bar a{padding:8px 9px;font-size:17px}.add{width:48px;height:48px}}
+@media(max-width:899px){.bar{gap:4px}.bar a{min-width:0;padding:8px 11px;font-size:19px}}
+@media(max-width:400px){nav{padding-left:8px;padding-right:8px}.bar a{padding:8px 9px;font-size:18px}.add{width:50px;height:50px;flex:none}}
+@media(max-width:350px){.bar{gap:2px}.bar a{padding:8px 6px;font-size:16px}.add{width:44px;height:44px}}
+.fsum{margin-top:22px;border-radius:6px;padding:16px 18px;background:radial-gradient(60% 80% at 90% 100%,rgba(163,174,169,.28),transparent 70%),radial-gradient(50% 60% at 10% 0%,rgba(241,205,214,.45),transparent 70%),var(--card);box-shadow:0 1px 0 #fff inset,0 14px 30px -18px rgba(60,50,55,.45)}
+.fk{font:italic 300 54px/1 "Cormorant Garamond",serif}.fk small{font:italic 400 22px "Cormorant Garamond",serif;color:var(--mut)}
+.fleft{font-size:14px;color:#5d575b;margin-top:4px}
+.bju{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font-size:14px;color:var(--mut)}.bju b{font-weight:500;color:var(--ink)}
+.flink{border:0;background:none;padding:0;margin-top:8px;min-height:44px;font:400 14px Manrope,sans-serif;color:#9b5469;text-decoration:underline;text-decoration-color:var(--pk);text-underline-offset:4px;cursor:pointer}
+.fi{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
+.fi:focus-visible{outline:2px solid var(--pk2)}
+.fi .tt small,.sg small{font-size:13px;font-weight:300;color:var(--mut);margin-left:6px;white-space:nowrap}
+.fi .kc{font:400 19px "Cormorant Garamond",serif;color:#6f686d;white-space:nowrap}
+h2 .hk{font:400 14px Manrope,sans-serif;color:var(--mut);order:3}
+.dk{font:400 10px/1 Manrope,sans-serif;color:#9b5469;height:10px}
+.fnote{font-size:13px;color:var(--mut);margin-top:18px}
+#fo .sheet{height:92dvh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+.fhd{display:flex;align-items:center;gap:8px;margin-bottom:12px}.fhd h3{flex:1;margin:0!important}.fhd .btn{flex:none;min-height:44px}
+.fhd .btn:disabled{opacity:.35;cursor:default}
+.fbody{overflow:auto;flex:1;margin:0 -20px;padding:0 20px calc(env(safe-area-inset-bottom) + 24px);overscroll-behavior:contain}
+.sg{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 2px;min-height:44px;border-bottom:1px solid var(--line);cursor:pointer;font-weight:400}
+.sg:focus-visible{outline:2px solid var(--pk2)}.sg span:last-child{color:var(--mut);font-size:13px;white-space:nowrap}
+.cl{padding:12px 0;border-bottom:1px solid var(--line)}
+.cl .r1{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:500}.cl .r1 span{flex:1;overflow-wrap:anywhere}.cl .r1 b{font:400 20px "Cormorant Garamond",serif;white-space:nowrap}
+.cl .x{border:0;background:none;color:var(--mut);font:300 22px/1 Manrope,sans-serif;width:44px;height:44px;margin-right:-12px;cursor:pointer}
+.cl .r2{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.cl .r2 .sq{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font:300 22px/1 Manrope,sans-serif;color:var(--ink);cursor:pointer}
+.cl input{width:72px;text-align:center;font:16px Manrope,sans-serif;color:var(--ink);background:#f5f3f3;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:4px}
+.cl input.wide{width:130px}
+.cl .chip{min-height:44px;padding:6px 12px}.cl .chip::before,#fMeal .chip::before,#fRec .chip::before,#gAct .chip::before{display:none}
+#fMeal .chip.on,.cl .chip.on,#gAct .chip.on{background:#f6dde4}
+.fhelp{font-size:13px;color:var(--mut);margin:8px 0 0}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit-inner-spin-button{display:none}
+#gl input{width:100%;font:16px Manrope,sans-serif;color:var(--ink);background:#f5f3f3;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:46px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fall{display:none}}
 </style>
 </head>
@@ -195,7 +227,7 @@ body.boardfull{overflow:hidden}body.boardfull nav{display:none}
   <div id="msg"></div>
   <main id="view" style="position:relative;z-index:1"><p class="empty">Зажигаю свечу…</p></main>
 </div></div>
-<nav><div class="bar"><a href="#" id="nDay" class="on">День</a><a href="#week" id="nWeek">Неделя</a><button class="add" id="addBtn" aria-label="Добавить задачу">+</button><a href="#diary" id="nDiary">Дневник</a></div></nav>
+<nav><div class="bar"><a href="#" id="nDay" class="on">День</a><a href="#week" id="nWeek">Неделя</a><button class="add" id="addBtn" aria-label="Добавить">+</button><a href="#food" id="nFood">Еда</a><a href="#diary" id="nDiary">Дневник</a></div></nav>
 
 <div class="ov" id="ov"><form class="sheet" id="fm" autocomplete="off"><h3 id="fh">Новая задача</h3>
   <label class="f" for="fTitle">Что сделать</label><input type="text" id="fTitle" required maxlength="200">
@@ -205,6 +237,21 @@ body.boardfull{overflow:hidden}body.boardfull nav{display:none}
   <div class="tog"><button type="button" class="chip" id="fMain" style="--c:#f2cbd5">Главное дело</button><button type="button" class="chip" id="fRem" style="--c:#e1e4e8">Напоминалка</button></div>
   <div class="btns"><button type="button" class="btn del" id="fDel">Удалить</button><button type="button" class="btn" id="fTom">На завтра</button></div>
   <div class="btns"><button type="button" class="btn" id="fCancel">Отмена</button><button type="submit" class="btn pri">Сохранить</button></div>
+</form></div>
+<div class="ov" id="fo"><form class="sheet" id="foF" autocomplete="off" role="dialog" aria-label="Еда">
+  <div class="fhd"><h3 id="foH">Что съела</h3><button type="button" class="btn" id="foX">Отмена</button><button type="submit" class="btn pri" id="foS">Записать</button></div>
+  <input type="text" id="foQ" maxlength="300" enterkeyhint="done" aria-label="Что съела" placeholder="2 яйца, хлеб с сыром, кофе">
+  <div class="fbody"><p class="fhelp" id="foHelp">Пиши как обычно, через запятую. Граммы можно не указывать.</p><div id="foSg"></div><div id="foCart"></div>
+  <label class="f">Приём</label><div class="chips" id="fMeal"></div>
+  <div id="foRecW"><label class="f">Недавнее</label><div class="chips" id="fRec"></div></div></div>
+</form></div>
+<div class="ov" id="gl"><form class="sheet" id="glF" autocomplete="off" role="dialog" aria-label="Ориентир на день"><h3>Ориентир на день</h3>
+  <p class="fhelp">Сколько калорий примерно хватает на день, чтобы худеть мягко. Можно посчитать по росту и весу или вписать своё число.</p>
+  <div class="row3"><div><label class="f" for="gH">Рост, см</label><input type="number" id="gH" inputmode="numeric"></div><div><label class="f" for="gW">Вес, кг</label><input type="number" id="gW" inputmode="decimal" step="0.1"></div><div><label class="f" for="gA">Возраст</label><input type="number" id="gA" inputmode="numeric"></div></div>
+  <label class="f">Движение</label><div class="chips" id="gAct"><button type="button" class="chip" data-act="0">Почти всё время дома</button><button type="button" class="chip" data-act="1">Тренируюсь 2–3 раза в неделю</button><button type="button" class="chip" data-act="2">Двигаюсь каждый день</button></div>
+  <label class="f" for="gG">Ориентир, ккал</label><input type="number" id="gG" inputmode="numeric">
+  <p class="fhelp" id="gN"></p>
+  <div class="btns"><button type="button" class="btn del" id="gDel">Убрать</button><button type="button" class="btn" id="gX">Отмена</button><button type="submit" class="btn pri">Сохранить</button></div>
 </form></div>
 <div class="ov" id="stk"><div class="sheet" role="dialog" aria-label="Стикеры"><h3>Стикеры</h3><div class="stabs" id="stkTabs"><button type="button" class="chip" data-tab="emo">Эмодзи</button><button type="button" class="chip" data-tab="pic">Картинки</button></div><div id="stkGrid" class="sgrid emo"></div><div class="btns"><button type="button" class="btn" data-close>Закрыть</button></div></div></div>
 <div class="inst" id="inst" hidden><button type="button" id="instBtn">Установить приложение</button></div>
@@ -216,6 +263,7 @@ import{initializeApp}from"./fb/firebase-app.js";
 import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot}from"./fb/firebase-firestore.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword}from"./fb/firebase-auth.js";
 import{CONFIG,EMAIL,VAPID}from"./config.js";
+import{parse as parseFood,search as findFood,amount as foodAmount,fit as fitFood,myFood,norm as foodNorm,gentleGoal}from"./foods.js";
 {
 const AREAS=[["Работа","#e1e4e8"],["Уборка","#dfe6e2"],["Уход","#f7e0e6"],["Тело","#efe2dc"],["Ритуал","#e8e2ee"],["THE NEW ME","#f2cbd5"],["Саморазвитие","#eee8d8"],["Дела","#e8e6e6"]];
 const AC=Object.fromEntries(AREAS);
@@ -232,7 +280,8 @@ const dow=s=>(parse(s).getDay()+6)%7;
 const today=()=>ymd(new Date());
 const showT=t=>!t?"":t==="24:00"?"00:00":t;
 const sortKey=t=>(t.time||"99:99");
-const hv=()=>location.hash==="#week"?"week":location.hash==="#diary"?"diary":"day";
+const hv=()=>location.hash==="#week"?"week":location.hash==="#diary"?"diary":location.hash==="#food"?"food":"day";
+let foods={},fcfg={};
 let diary={};
 let tasks=[],sel=today(),view=hv(),col=null,editing=null,lastDel=null,loaded=false,undoFn=null;
 
@@ -245,11 +294,13 @@ const AFF=["Хорошее уже в пути","Сакура не спешит �
 function head(){
   $("aff").textContent=AFF[(parse(sel).getTime()/864e5|0)%AFF.length];
   const d=parse(sel),isT=sel===today();
-  $("ttl").textContent=view==="diary"?"Дневник":view==="week"?"Неделя":isT?"Сегодня":sel===addD(today(),1)?"Завтра":sel===addD(today(),-1)?"Вчера":WDL[dow(sel)][0].toUpperCase()+WDL[dow(sel)].slice(1);
+  $("ttl").textContent=view==="food"?"Еда":view==="diary"?"Дневник":view==="week"?"Неделя":isT?"Сегодня":sel===addD(today(),1)?"Завтра":sel===addD(today(),-1)?"Вчера":WDL[dow(sel)][0].toUpperCase()+WDL[dow(sel)].slice(1);
   const ws=addD(sel,-dow(sel));
   $("sub").textContent=view==="week"?`${parse(ws).getDate()} ${MON[parse(ws).getMonth()]} – ${parse(addD(ws,6)).getDate()} ${MON[parse(addD(ws,6)).getMonth()]}`:`${WDL[dow(sel)]}, ${d.getDate()} ${MON[d.getMonth()]}`;
   const list=view==="week"?tasks.filter(t=>t.date>=ws&&t.date<=addD(ws,6)):dayTasks(sel);
   const dn=list.filter(t=>t.done).length;
+  $("nFood").classList.toggle("on",view==="food");
+  if(view==="food"){headFood(ws);return}
   if(view==="diary"){$("prog").innerHTML="";$("aff").textContent=sel===today()?"Твоя страница без краёв":"Страница из прошлого";
     $("days").innerHTML=[0,1,2,3,4,5,6].map(i=>{const s=addD(ws,i),e=diary[s];
       return `<button class="d${s===sel?" on":""}${s===today()?" td":""}" data-d="${s}">${WD[i]}<b>${parse(s).getDate()}</b><span class="dots">${e&&e.mood?`<i class="m"></i>`:e&&e.text?"<i></i>":""}</span></button>`}).join("");
@@ -267,6 +318,7 @@ function render(){
   if(!loaded){return}
   if(view==="diary"){renderDiary(v);return}
   v.dataset.mode="";
+  if(view==="food"){renderFood(v);return}
   const wide=matchMedia("(min-width:900px)").matches;
   if(view==="week"||wide){
     const ws=addD(sel,-dow(sel));
@@ -428,6 +480,125 @@ $("stk").onclick=e=>{if(e.target===$("stk")||e.target.closest("[data-close]")){$
   const em=e.target.closest("[data-emo]");if(em){$("stk").classList.remove("open");addItem({k:"emoji",text:em.dataset.emo,w:70});return}
   const s=e.target.closest("[data-stk]");if(s){$("stk").classList.remove("open");addItem({k:"img",img:s.dataset.stk,w:s.dataset.stk==="branch.png"?320:170})}};
 addEventListener("keydown",e=>{if(view==="diary"&&B.sel&&!B.edit&&(e.key==="Delete"||e.key==="Backspace")&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();delItem(B.sel)}});
+// ---- еда ----
+const MEALS=["Завтрак","Обед","Ужин","Перекус"];
+const fmtN=n=>Math.round(n).toLocaleString("ru-RU"),fmtQ=q=>String(Math.round(q*100)/100).replace(".",",");
+const fItems=d=>(foods[d]&&foods[d].items)||[];
+const fTot=l=>l.reduce((a,x)=>({k:a.k+(x.k||0),p:a.p+(x.p||0),f:a.f+(x.f||0),c:a.c+(x.c||0)}),{k:0,p:0,f:0,c:0});
+const fAmt=x=>!x.u||x.man?"":["г","мл","шт","ст. л.","ч. л."].includes(x.u)?`${fmtQ(x.q)} ${x.u}`:x.q===1?`1 ${x.u}`:`${fmtQ(x.q)} × ${x.u}`;
+const myFoods=()=>(fcfg.my||[]).map(m=>myFood(m.n,m.k));
+function saveFood(d,items){const e={kind:"food",date:d,items,updatedAt:new Date().toISOString()};foods[d]=e;render();return save("zzfood-"+d,e)}
+function saveCfg(patch){const e={...fcfg,...patch,kind:"foodcfg",updatedAt:new Date().toISOString()};delete e.id;fcfg=e;render();return save("zzfoodcfg",e)}
+function headFood(ws){
+  for(const i of["nDay","nWeek","nDiary"])$(i).classList.remove("on");
+  $("aff").textContent="Забота о себе, а не экзамен";
+  const k=fTot(fItems(sel)).k,g=fcfg.goal;
+  $("prog").innerHTML=g?Array.from({length:10},(_,i)=>`<img src="flower.png" alt="" class="${k>=g*(i+.5)/10?"on":""}">`).join(""):"";
+  $("days").innerHTML=[0,1,2,3,4,5,6].map(i=>{const s=addD(ws,i),n=Math.round(fTot(fItems(s)).k);
+    return `<button class="d${s===sel?" on":""}${s===today()?" td":""}" data-d="${s}">${WD[i]}<b>${parse(s).getDate()}</b><span class="dk">${n||""}</span></button>`}).join("");
+}
+function renderFood(v){
+  const l=fItems(sel),t=fTot(l),g=fcfg.goal,unk=l.filter(x=>x.k==null).length,ws=addD(sel,-dow(sel));
+  const days=[0,1,2,3,4,5,6].map(i=>fTot(fItems(addD(ws,i))).k).filter(Boolean);
+  const left=g?Math.round(g-t.k):0;
+  v.innerHTML=`<div class="fsum"><div class="fk">${fmtN(t.k)} <small>${g?`из ${fmtN(g)} ккал`:"ккал"}</small></div>
+    ${g?`<div class="fleft">${left>=0?`До ориентира ещё ${fmtN(left)}`:`На ${fmtN(-left)} больше ориентира. Один день ничего не решает.`}</div>`:""}
+    <div class="bju"><span>Белки <b>${fmtN(t.p)} г</b></span><span>Жиры <b>${fmtN(t.f)} г</b></span><span>Углеводы <b>${fmtN(t.c)} г</b></span></div>
+    <button type="button" class="flink" data-goal>${g?"Изменить ориентир":"Посчитать мой ориентир на день"}</button></div>`+
+    (l.length?MEALS.map(m=>{const r=l.filter(x=>x.m===m);return r.length?`<h2>${m}<span class="hk">${fmtN(fTot(r).k)} ккал</span></h2>${r.map(x=>`<button type="button" class="fi" data-fi="${esc(x.id)}"><span class="tt">${esc(x.n)}<small>${esc(fAmt(x))}</small></span><span class="kc">${x.k==null?"?":fmtN(x.k)}</span></button>`).join("")}`:""}).join("")
+      :`<p class="empty">Пока ничего не записано.<br>Нажми + и напиши, что съела.<img src="flower.png" alt="" aria-hidden="true"></p>`)+
+    `<p class="fnote">${unk?"Блюда со знаком «?» в сумму не входят: нажми на них, чтобы вписать калории. ":""}${days.length>1?`В среднем за эту неделю ${fmtN(days.reduce((a,b)=>a+b,0)/days.length)} ккал в день, записано дней: ${days.length}. `:""}${l.length?"Калории примерные: порции и рецепты у всех разные.":""}</p>`;
+}
+let cart=[],fEdit=null,fMeal="",fDay="";
+const lineK=c=>c.man?(c.k===""?null:+c.k):c.f.per.k*c.q*c.units[c.i].g/100;
+const toLine=r=>r.f?{f:r.f,units:r.units,i:r.i,q:r.q}:{man:true,n:r.name[0].toUpperCase()+r.name.slice(1),k:""};
+function lineFrom(x){
+  if(x.man)return{man:true,n:x.n,k:x.k==null?"":x.k};
+  const all=[...myFoods(),...findFood(x.n)],f=all.find(f=>f.n===x.n);
+  if(f){let units=f.units,i=units.findIndex(u=>u.u===x.u);if(i<0){units=[{u:x.u,g:x.g/x.q},...units];i=0}return{f,units,i,q:x.q}}
+  const per={};for(const y of"kpfc")per[y]=x[y]/x.g*100;const units=[{u:x.u,g:x.g/x.q}];return{f:{n:x.n,per,units},units,i:0,q:x.q};
+}
+function openFood(x){
+  fEdit=x||null;fDay=sel;const h=new Date().getHours();
+  cart=x?[lineFrom(x)]:[];fMeal=x?x.m:h>=5&&h<13?"Завтрак":h>=13&&h<17?"Обед":h>=17&&h<22?"Ужин":"Перекус";
+  $("foH").textContent=x?"Изменить":"Что съела";$("foQ").value="";$("foQ").style.display=$("foHelp").style.display=x?"none":"";
+  const seen=new Map();for(const d of Object.keys(foods).sort().reverse()){for(const y of[...fItems(d)].reverse())if(!seen.has(y.n)&&(y.k!=null))seen.set(y.n,y);if(seen.size>=12)break}
+  recents=[...seen.values()].slice(0,12);$("foRecW").style.display=recents.length&&!x?"":"none";
+  $("fRec").innerHTML=recents.map((y,i)=>`<button type="button" class="chip" data-r="${i}">${esc(y.n)}</button>`).join("");
+  paintSg();paintCart();$("fo").classList.add("open");if(!x)$("foQ").focus();
+}
+let recents=[],sugg=[];
+const closeFood=()=>{$("fo").classList.remove("open");document.activeElement&&document.activeElement.blur();fEdit=null};
+function paintSg(){
+  const q=$("foQ").value,a=foodAmount(q);sugg=a.name.length>1?findFood(a.name,myFoods()).slice(0,6):[];
+  $("foSg").innerHTML=sugg.map((f,i)=>{const r=fitFood(f,a),u=r.units[r.i];return `<button type="button" class="sg" data-s="${i}"><span>${esc(f.n)}<small>${esc(fAmt({q:r.q,u:u.u}))}</small></span><span>${fmtN(f.per.k*r.q*u.g/100)} ккал</span></button>`}).join("")+
+    (a.name.length>1&&!sugg.length?`<button type="button" class="sg" data-own><span>Добавить «${esc(q.trim())}»</span><span>своё блюдо</span></button>`:"");
+}
+function paintSum(){
+  const k=cart.reduce((s,c)=>s+(lineK(c)||0),0),b=$("foS");
+  b.disabled=!cart.length&&!$("foQ").value.trim()&&!fEdit;b.textContent=fEdit?(cart.length?"Сохранить":"Удалить"):cart.length?`Записать ${fmtN(k)}`:"Записать";
+  document.querySelectorAll("#foCart .cl").forEach((el,i)=>{const n=lineK(cart[i]);el.querySelector("b").textContent=n==null?"?":fmtN(n)});
+}
+function paintCart(){
+  $("foCart").innerHTML=cart.map((c,i)=>`<div class="cl" data-i="${i}"><div class="r1"><span>${esc(c.man?c.n:c.f.n)}</span><b></b><button type="button" class="x" data-x aria-label="Убрать">×</button></div>
+    <div class="r2">${c.man?`<input class="wide" type="number" inputmode="numeric" min="0" max="5000" data-k value="${esc(c.k)}" placeholder="ккал" aria-label="Калории"><span class="fhelp" style="margin:0">Не знаешь, оставь пустым</span>`
+    :`<button type="button" class="sq" data-st="-1" aria-label="Меньше">−</button><input type="text" inputmode="decimal" data-q value="${fmtQ(c.q)}" aria-label="Количество"><button type="button" class="sq" data-st="1" aria-label="Больше">+</button>${c.units.map((u,j)=>`<button type="button" class="chip${j===c.i?" on":""}" data-u="${j}">${esc(u.u)}</button>`).join("")}`}</div></div>`).join("");
+  $("fMeal").innerHTML=MEALS.map(m=>`<button type="button" class="chip${m===fMeal?" on":""}" data-m="${m}">${m}</button>`).join("");
+  paintSum();
+}
+function commitQ(all){
+  const q=$("foQ").value;let take=q,rest="";
+  if(!all){const m=q.match(/^([\s\S]*(?:,(?!\d)|[;\n+]))([^,;\n+]*)$/);if(!m)return;take=m[1];rest=m[2].trimStart()}
+  cart.push(...parseFood(take,myFoods()).map(toLine));$("foQ").value=rest;paintSg();paintCart();
+}
+$("foQ").oninput=()=>{commitQ(false);paintSg();paintSum()};
+$("foQ").onkeydown=e=>{if(e.key==="Enter"&&$("foQ").value.trim()){e.preventDefault();commitQ(true)}};
+$("foX").onclick=closeFood;
+$("fo").onclick=e=>{
+  if(e.target===$("fo")){if(!cart.length||fEdit)closeFood();return}
+  const s=e.target.closest("[data-s]");if(s){const f=sugg[+s.dataset.s];cart.push({f,...fitFood(f,foodAmount($("foQ").value))});$("foQ").value="";paintSg();paintCart();$("foQ").focus();return}
+  if(e.target.closest("[data-own]")){commitQ(true);return}
+  const r=e.target.closest("[data-r]");if(r){cart.push(lineFrom(recents[+r.dataset.r]));paintCart();return}
+  const m=e.target.closest("[data-m]");if(m){fMeal=m.dataset.m;paintCart();return}
+  const el=e.target.closest(".cl");if(!el)return;const c=cart[+el.dataset.i];
+  if(e.target.closest("[data-x]")){cart.splice(+el.dataset.i,1);paintCart();return}
+  const st=e.target.closest("[data-st]");if(st){const step=c.units[c.i].g===1?10:c.q<1||(c.q===1&&st.dataset.st==="-1")?.5:1;c.q=Math.max(step===10?10:.5,c.q+step*st.dataset.st);paintCart();return}
+  const u=e.target.closest("[data-u]");if(u){const j=+u.dataset.u,g=c.q*c.units[c.i].g;if(j!==c.i){c.q=c.units[j].g===1?Math.round(g):Math.max(.5,Math.round(g/c.units[j].g*2)/2);c.i=j;paintCart()}}
+};
+$("foCart").oninput=e=>{const c=cart[+e.target.closest(".cl").dataset.i];
+  if("k"in e.target.dataset)c.k=e.target.value===""?"":Math.min(5000,Math.max(0,+e.target.value||0));else c.q=Math.min(5000,Math.max(0,parseFloat(e.target.value.replace(",","."))||0));paintSum()};
+$("foF").onsubmit=e=>{e.preventDefault();
+  if($("foQ").value.trim()&&!fEdit){commitQ(true);
+    if(cart.some(c=>c.man&&c.k==="")){$("foQ").blur();return}} // дать шанс вписать калории
+  const now=Date.now().toString(36),r1=n=>Math.round(n*10)/10;
+  const items=cart.filter(c=>c.man||c.q>0).map((c,i)=>{const id=fEdit&&!i?fEdit.id:"f"+now+i+Math.random().toString(36).slice(2,5);
+    if(c.man)return{id,n:c.n,k:c.k===""?null:+c.k,man:true,m:fMeal};
+    const g=c.q*c.units[c.i].g,p=c.f.per;return{id,n:c.f.n,q:c.q,u:c.units[c.i].u,g,k:r1(p.k*g/100),p:r1(p.p*g/100),f:r1(p.f*g/100),c:r1(p.c*g/100),m:fMeal}});
+  const old=fItems(fDay),was=fEdit,d=fDay;if(!items.length&&!was){closeFood();return}
+  const fresh=items.filter(x=>x.man&&x.k!=null);
+  if(fresh.length)saveCfg({my:[...(fcfg.my||[]).filter(m=>!fresh.some(x=>foodNorm(x.n)===foodNorm(m.n))),...fresh.map(x=>({n:x.n,k:x.k}))].slice(-200)});
+  closeFood();
+  saveFood(d,was?old.flatMap(x=>x.id===was.id?items:[x]):[...old,...items]);
+  if(was&&!items.length){undoFn=()=>saveFood(d,[...fItems(d),was]);toast("Удалено",true)}
+};
+// ориентир
+let gAct=0;
+function openGoal(){const b=fcfg.body||{};$("gH").value=b.h||"";$("gW").value=b.w||"";$("gA").value=b.a||"";gAct=b.act||0;$("gG").value=fcfg.goal||"";$("gN").textContent="";$("gDel").style.display=fcfg.goal?"":"none";paintAct();$("gl").classList.add("open")}
+const paintAct=()=>{for(const b of $("gAct").children)b.classList.toggle("on",+b.dataset.act===gAct)};
+function calcGoal(){const a=+$("gA").value;if(!$("gH").value||!$("gW").value||!$("gA").value)return;
+  const r=gentleGoal({h:+$("gH").value,w:+$("gW").value,a,act:gAct});
+  if(!r){$("gN").textContent=a&&a<18?"До 18 лет ориентир лучше подбирать с врачом.":"Проверь рост, вес и возраст.";return}
+  $("gG").value=r.goal;$("gN").textContent=r.keep?"При таком росте и весе худеть не нужно, поэтому это число для сохранения веса.":"Это примерно на 15% меньше, чем ты тратишь за день. Число приблизительное, его можно поправить."}
+for(const i of["gH","gW","gA"])$(i).oninput=calcGoal;
+$("gAct").onclick=e=>{const b=e.target.closest("[data-act]");if(b){gAct=+b.dataset.act;paintAct();calcGoal()}};
+const closeGoal=()=>$("gl").classList.remove("open");
+$("gX").onclick=closeGoal;$("gl").onclick=e=>{if(e.target===$("gl"))closeGoal()};
+$("gDel").onclick=()=>{closeGoal();saveCfg({goal:0})};
+$("glF").onsubmit=e=>{e.preventDefault();const g=Math.round(+$("gG").value);
+  if(!g){$("gN").textContent="Впиши число или рост, вес и возраст.";return}
+  if(g<1200){$("gN").textContent="Меньше 1200 ккал в день можно только с врачом. Поставь 1200 или больше.";return}
+  if(g>6000){$("gN").textContent="Слишком большое число, проверь.";return}
+  closeGoal();saveCfg({goal:g,body:{h:+$("gH").value||0,w:+$("gW").value||0,a:+$("gA").value||0,act:gAct}})};
 function dayHTML(){
   const l=dayTasks(sel),m=l.filter(t=>t.main),r=l.filter(t=>!t.main),timed=r.filter(t=>t.time),free=r.filter(t=>!t.time);
   if(!l.length)return `<p class="empty">Тихий день, как утро в тумане.<br>Можно оставить его пустым или добавить одно дело.<img src="flower.png" alt="" aria-hidden="true"></p>`;
@@ -471,7 +642,8 @@ $("fDel").onclick=async()=>{const t=editing;if(!t||!col)return;closeForm();try{a
 $("undo").onclick=()=>{$("toast").classList.remove("show");const f=undoFn;undoFn=null;f&&f()};
 
 // navigation
-$("addBtn").onclick=()=>openForm();
+const addNew=()=>view==="food"?openFood():openForm();
+$("addBtn").onclick=addNew;
 $("days").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;flushTxt();sel=b.dataset.d;if(view==="week")location.hash="";else render()};
 $("pw").onclick=()=>{flushTxt();sel=addD(sel,-7);render()};$("nw").onclick=()=>{flushTxt();sel=addD(sel,7);render()};
 $("view").onclick=async e=>{
@@ -479,12 +651,14 @@ $("view").onclick=async e=>{
   const fe=e.target.closest("[data-feel]");if(fe){const x=fe.dataset.feel,a=dEntry(sel).feels||[];saveDiary(sel,{feels:a.includes(x)?a.filter(y=>y!==x):[...a,x]});render();return}
   const dd=e.target.closest("[data-dd]");if(dd){flushTxt();sel=dd.dataset.dd;render();return}
   const go=e.target.closest("[data-go]");if(go){sel=go.dataset.go;if(view==="week")location.hash="";else render();return}
+  if(e.target.closest("[data-goal]")){openGoal();return}
+  const fi=e.target.closest("[data-fi]");if(fi){const x=fItems(sel).find(y=>y.id===fi.dataset.fi);if(x)openFood(x);return}
   const li=e.target.closest(".t");if(!li)return;const t=tasks.find(x=>x.id===li.dataset.id);if(!t)return;
   if(e.target.closest("[data-ck]")){li.classList.toggle("done");await save(t.id,{...clean(t),done:!t.done})}
   else if(e.target.closest("[data-ed]"))openForm(t);
 };
 matchMedia("(min-width:900px)").addEventListener("change",()=>render());
-addEventListener("keydown",e=>{if(e.key==="Escape"&&$("ov").classList.contains("open"))closeForm();else if((e.key==="n"||e.key==="т")&&!$("ov").classList.contains("open")&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openForm()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("fo").classList.contains("open"))closeFood();else if(e.key==="Escape"&&$("gl").classList.contains("open"))closeGoal();else if(e.key==="Escape"&&$("ov").classList.contains("open"))closeForm();else if((e.key==="n"||e.key==="т")&&!$("ov").classList.contains("open")&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){if(document.querySelector(".ov.open"))return;e.preventDefault();addNew()}});
 addEventListener("hashchange",()=>{flushTxt();view=hv();render();scrollTo(0,0)});
 // a new day while the page stays open
 setInterval(()=>{const n=today();if(n!==window.__lastDay){if(sel===window.__lastDay)sel=n;window.__lastDay=n;render()}},60e3);window.__lastDay=today();
@@ -504,6 +678,7 @@ onAuthStateChanged(auth,u=>{
     tasks=all.filter(t=>!t.kind);
     const nd={};for(const e of all)if(e.kind==="diary"&&e.date)nd[e.date]=e;
     const ni={};for(const e of all)if(e.kind==="dimg")ni[e.id]=e.data;dimgs=ni;
+    const nf={};let nc={};for(const e of all){if(e.kind==="food"&&e.date)nf[e.date]=e;else if(e.kind==="foodcfg")nc=e}foods=nf;fcfg=nc;
     if(B.dirty&&B.d)nd[B.d]={...(nd[B.d]||{}),board:B.items};
     diary=nd;
     if(!snap.metadata.fromCache){clearTimeout(to);note("")}
