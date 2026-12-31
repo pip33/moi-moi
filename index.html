@@ -18,10 +18,10 @@
 <style>
 /* VOICE: quiet, cold, unhurried; an overcast morning, headphones in, rain on the glass.
    IDEA: a film-photo collage in fog: each tab opens on its own grey photograph, one orchid laid over the edge.
-   COLOUR: graphite, fog grey, muted white; dusty orchid pink only for what is done or chosen; dark burgundy only for the main task.
+   COLOUR: graphite, fog grey, muted white; burgundy for what is done or chosen; pearl for the main task.
    TYPE: Inter thin like a weather widget, a line of Japanese mincho next to it.
    SHAPE: square-cut photo tiles and hairlines; the only round things are pearls and flowers. */
-:root{color-scheme:dark;--bg:#212427;--card:#2e3235;--ink:#e9e9e7;--mut:#abafb2;--soft:#c5c7c8;--pk:#6b545c;--pk2:#d3adb7;--fog:#565b5f;--seal:#5a1f2b;--err:#e0a0a4;--line:rgba(233,233,231,.12);--fld:#24272a;--paper:#d6d5d1;
+:root{color-scheme:dark;--bg:#212427;--card:#2e3235;--ink:#e9e9e7;--mut:#abafb2;--soft:#c5c7c8;--pk:#6a2c39;--pk2:#c66f7b;--fog:#565b5f;--seal:#5a1f2b;--err:#d98f8f;--line:rgba(233,233,231,.12);--fld:#24272a;--paper:#d6d5d1;
  --f:Inter,-apple-system,"Helvetica Neue",system-ui,sans-serif;--jp:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);overflow-x:clip}
@@ -49,7 +49,7 @@ body[data-view=week] .big{font-size:88px;letter-spacing:-5px;margin-left:-4px}bo
 h2{font:300 19px/1.3 var(--f);margin:30px 0 6px;color:var(--ink);display:flex;align-items:center;gap:12px}
 h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .mala{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:5px;margin-top:20px;min-height:18px;align-items:center}
-.mala img{width:24px;height:24px;filter:brightness(.62) opacity(.55);transition:filter .5s,transform .5s}
+.mala img{width:24px;height:24px;filter:grayscale(1) brightness(1.7) opacity(.6);transition:filter .5s,transform .5s}
 .mala img.on{filter:none;transform:rotate(18deg)}
 .mala img.m{width:32px;height:32px}
 .strip{position:relative;z-index:1;display:flex;gap:2px;margin:16px -8px 0;align-items:center}
@@ -59,16 +59,16 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .d.on{background:rgba(214,216,217,.9);color:#3c4043}.d.on b{color:#17191b;font-weight:300}
 .d.td:not(.on){box-shadow:inset 0 0 0 1px var(--fog)}
 .d .dots{height:5px;display:flex;gap:2px}.d .dots i{width:3px;height:3px;border-radius:50%;background:#8b9094}
-.d .dots i.m{background:var(--pk2)}.d.on .dots i{background:#6a6f73}.d.on .dots i.m{background:var(--seal)}
+.d .dots i.m{background:#fff}.d.on .dots i{background:#6a6f73}.d.on .dots i.m{background:#000}
 .arr{background:none;border:0;color:var(--mut);font:200 26px var(--f);width:28px;height:44px;cursor:pointer;flex:none}
 .main{position:relative;margin-top:22px;padding:14px 46px 12px 6px;background:linear-gradient(90deg,rgba(46,50,53,.88),rgba(46,50,53,.35)),url(scenes/rain.webp) center/cover;box-shadow:0 18px 30px -20px #000}
-.main .lbl{position:absolute;right:0;top:0;bottom:0;width:32px;display:grid;place-items:center;writing-mode:vertical-rl;background:var(--seal);color:#f0dfe1;font:500 10px/1 var(--f);letter-spacing:2px}
+.main .lbl{position:absolute;right:0;top:0;bottom:0;width:32px;display:grid;place-items:center;writing-mode:vertical-rl;background:linear-gradient(100deg,#f1f0ed,#c6c6c4);color:#24272a;font:600 10px/1 var(--f);letter-spacing:2px}
 ul{list-style:none;margin:0;padding:0}
 .t{display:grid;grid-template-columns:44px 54px minmax(0,1fr);align-items:start;padding:9px 0;border-bottom:1px solid var(--line)}
 .main .t{border:0;padding:5px 0}
 .ck{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;margin-top:-10px;color:inherit}
 .ck i{width:21px;height:21px;border-radius:50%;border:1px solid #868b8f;transition:.3s}
-.done .ck i{background:url(scenes/orchid-pink.webp) center/32px no-repeat;border-color:transparent;transform:rotate(15deg);width:32px;height:32px}
+.done .ck i{background:url(scenes/orchid-wine.webp) center/32px no-repeat;border-color:transparent;transform:rotate(15deg);width:32px;height:32px}
 .tm{font:300 16px/1.45 var(--f);font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}
 .bd{cursor:pointer;padding-bottom:2px}
 .tt{font-size:16px;line-height:1.42;overflow-wrap:anywhere;font-weight:400}
@@ -76,7 +76,7 @@ ul{list-style:none;margin:0;padding:0}
 .done .tt{text-decoration:line-through;text-decoration-color:var(--pk2);color:var(--mut)}
 .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
 .tag,.rem{font:400 12px/1 var(--f);padding:5px 8px;border-radius:2px;background:var(--c);color:#e2e2e0}
-.rem{background:transparent;box-shadow:inset 0 0 0 1px var(--pk);color:var(--pk2)}
+.rem{background:transparent;box-shadow:inset 0 0 0 1px #7d3a47;color:#d3939b}
 .empty{color:var(--soft);text-align:center;padding:34px 10px 10px;font:300 17px/1.5 var(--f)}
 .empty img{display:block;margin:18px auto 0;width:96px;height:96px}
 .note{background:var(--card);border-left:2px solid var(--pk2);padding:10px 14px;font-size:14px;color:var(--ink);margin-top:14px}
@@ -98,7 +98,7 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:28px 18px calc(env(
 .bar a.on{color:var(--ink);font-weight:400}
 .bar a.on::after{content:"";position:absolute;left:50%;bottom:6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--pk2)}
 /* a pearl */
-.add{width:52px;height:52px;flex:none;border-radius:50%;border:0;background:radial-gradient(circle at 34% 28%,#fff 0 6%,rgba(255,255,255,0) 26%),radial-gradient(circle at 68% 78%,rgba(214,186,193,.75),transparent 42%),radial-gradient(circle at 42% 38%,#f1f0ed,#c3c4c4 58%,#7f8386);color:#24272a;font:200 30px/1 var(--f);cursor:pointer;box-shadow:0 8px 16px -6px #000}
+.add{width:52px;height:52px;flex:none;border-radius:50%;border:0;background:radial-gradient(circle at 34% 28%,#fff 0 6%,rgba(255,255,255,0) 26%),radial-gradient(circle at 68% 78%,rgba(176,181,186,.8),transparent 42%),radial-gradient(circle at 42% 38%,#f1f0ed,#c3c4c4 58%,#7f8386);color:#24272a;font:200 30px/1 var(--f);cursor:pointer;box-shadow:0 8px 16px -6px #000}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--pk2);outline-offset:2px}
 .ov{position:fixed;inset:0;background:rgba(10,12,13,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .ov.open{display:flex}
@@ -127,7 +127,7 @@ input::placeholder{color:#80858a}
 .mo{border:0;background:none;cursor:pointer;display:grid;justify-items:center;gap:4px;padding:10px 0 9px;border-radius:2px;color:var(--mut);font:400 12px var(--f);min-height:44px}
 .mo.on{background:#33373a;color:var(--ink)}
 .mo img{width:50px;height:50px;transition:transform .4s}.mo.on img{transform:rotate(18deg) scale(1.1)}
-.mf.m1{filter:grayscale(1) brightness(.42)}.mf.m2{filter:grayscale(1) brightness(.7)}.mf.m3{filter:grayscale(1) brightness(1.05)}.mf.m4{filter:none}.mf.m5{filter:saturate(1.9) brightness(1.04)}
+.mf.m1{filter:grayscale(1) brightness(1.05)}.mf.m2{filter:grayscale(1) brightness(1.9)}.mf.m3{filter:grayscale(1) brightness(3)}.mf.m4{filter:brightness(.82)}.mf.m5{filter:brightness(1.3)}
 .feels{margin-top:12px}.feels .chip{font-size:13px;padding:6px 11px;min-height:36px}.feels .chip::before{display:none}
 .mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:6px}
 .mgrid .wh{font-size:11px;color:var(--mut);text-align:center}
@@ -143,7 +143,7 @@ input::placeholder{color:#80858a}
 /* diary board */
 .bwrap{position:relative;z-index:1;margin:14px -20px 0;height:min(74dvh,660px)}
 .board{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;
- background:radial-gradient(circle,rgba(200,204,206,.2) 1px,transparent 1.5px) calc(50% + var(--bx,0px)) calc(50% + var(--by,0px))/var(--bs,28px) var(--bs,28px),radial-gradient(70% 60% at 30% 30%,rgba(120,126,130,.3),transparent 70%),radial-gradient(60% 50% at 80% 80%,rgba(107,84,92,.28),transparent 70%);
+ background:radial-gradient(circle,rgba(200,204,206,.2) 1px,transparent 1.5px) calc(50% + var(--bx,0px)) calc(50% + var(--by,0px))/var(--bs,28px) var(--bs,28px),radial-gradient(70% 60% at 30% 30%,rgba(120,126,130,.3),transparent 70%),radial-gradient(60% 50% at 80% 80%,rgba(94,42,53,.26),transparent 70%);
  -webkit-mask:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent),linear-gradient(transparent,#000 22px,#000 calc(100% - 22px),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent),linear-gradient(transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-composite:intersect}
 .board:active{cursor:grabbing}
 .world{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:0 0}
@@ -192,7 +192,7 @@ body.boardfull{overflow:hidden}body.boardfull nav{display:none}
 .fk{font:100 58px/1 var(--f);letter-spacing:-2.5px}.fk small{font:300 16px var(--f);letter-spacing:0;color:var(--mut)}
 .fleft{font-size:14px;color:var(--soft);margin-top:8px}
 .bju{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font-size:14px;color:var(--mut)}.bju b{font-weight:400;color:var(--ink)}
-.flink{border:0;background:none;padding:0;margin-top:8px;min-height:44px;font:400 14px var(--f);color:var(--pk2);text-decoration:underline;text-decoration-color:var(--pk);text-underline-offset:4px;cursor:pointer}
+.flink{border:0;background:none;padding:0;margin-top:8px;min-height:44px;font:400 14px var(--f);color:var(--ink);text-decoration:underline;text-decoration-color:var(--pk2);text-underline-offset:4px;cursor:pointer}
 .fi{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
 .fi:focus-visible{outline:2px solid var(--pk2)}
 .fi .tt small,.sg small{font-size:13px;font-weight:300;color:var(--mut);margin-left:6px;white-space:nowrap}
@@ -239,7 +239,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit
   <div class="row"><div><label class="f" for="fDate">День</label><input type="date" id="fDate" required></div>
   <div><label class="f" for="fTime">Время</label><input type="time" id="fTime"></div></div>
   <label class="f">Сфера</label><div class="chips" id="fArea"></div>
-  <div class="tog"><button type="button" class="chip" id="fMain" style="--c:#5a1f2b">Главное дело</button><button type="button" class="chip" id="fRem" style="--c:#6b545c">Напоминалка</button></div>
+  <div class="tog"><button type="button" class="chip" id="fMain" style="--c:#7d8285">Главное дело</button><button type="button" class="chip" id="fRem" style="--c:#6a2c39">Напоминалка</button></div>
   <div class="btns"><button type="button" class="btn del" id="fDel">Удалить</button><button type="button" class="btn" id="fTom">На завтра</button></div>
   <div class="btns"><button type="button" class="btn" id="fCancel">Отмена</button><button type="submit" class="btn pri">Сохранить</button></div>
 </form></div>
@@ -260,7 +260,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit
 </form></div>
 <div class="ov" id="stk"><div class="sheet" role="dialog" aria-label="Стикеры"><h3>Стикеры</h3><div class="stabs" id="stkTabs"><button type="button" class="chip" data-tab="emo">Эмодзи</button><button type="button" class="chip" data-tab="pic">Картинки</button></div><div id="stkGrid" class="sgrid emo"></div><div class="btns"><button type="button" class="btn" data-close>Закрыть</button></div></div></div>
 <div class="inst" id="inst" hidden><button type="button" id="instBtn">Установить приложение</button></div>
-<div class="login" id="login" hidden><form id="lf" class="lcard"><img src="scenes/orchid-pink.webp" alt="" width="72" height="72"><h3>moi moi</h3><p>Введи пароль один раз, дальше приложение будет помнить тебя на этом устройстве.</p><label class="f" for="lp">Пароль</label><input type="password" id="lp" autocomplete="current-password" required><div id="lerr" class="lerr"></div><button class="btn pri" type="submit">Войти</button></form></div>
+<div class="login" id="login" hidden><form id="lf" class="lcard"><img src="scenes/orchid-wine.webp" alt="" width="72" height="72"><h3>moi moi</h3><p>Введи пароль один раз, дальше приложение будет помнить тебя на этом устройстве.</p><label class="f" for="lp">Пароль</label><input type="password" id="lp" autocomplete="current-password" required><div id="lerr" class="lerr"></div><button class="btn pri" type="submit">Войти</button></form></div>
 <div class="toast" id="toast"><span id="tt"></span><button id="undo" type="button">Вернуть</button></div>
 
 <script type="module">
@@ -270,7 +270,7 @@ import{getAuth,onAuthStateChanged,signInWithEmailAndPassword}from"./fb/firebase-
 import{CONFIG,EMAIL,VAPID}from"./config.js";
 import{parse as parseFood,search as findFood,amount as foodAmount,fit as fitFood,myFood,norm as foodNorm,gentleGoal}from"./foods.js";
 {
-const AREAS=[["Работа","#4a525a"],["Уборка","#4b5650"],["Уход","#6a4f58"],["Тело","#5f5450"],["Ритуал","#544d60"],["THE NEW ME","#5a1f2b"],["Саморазвитие","#5c5746"],["Дела","#515456"]];
+const AREAS=[["Работа","#4a525a"],["Уборка","#4b5650"],["Уход","#5f565a"],["Тело","#5f5450"],["Ритуал","#544d60"],["THE NEW ME","#74797d"],["Саморазвитие","#5c5746"],["Дела","#515456"]];
 const AC=Object.fromEntries(AREAS);
 const WD=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
 const WDL=["понедельник","вторник","среда","четверг","пятница","суббота","воскресенье"];
@@ -313,7 +313,7 @@ function head(){
       return `<button class="d${s===sel?" on":""}${s===today()?" td":""}" data-d="${s}">${WD[i]}<b>${parse(s).getDate()}</b><span class="dots">${e&&e.mood?`<i class="m"></i>`:e&&e.text?"<i></i>":""}</span></button>`}).join("");
     $("nDay").classList.remove("on");$("nWeek").classList.remove("on");$("nDiary").classList.add("on");return}
   $("nDiary").classList.remove("on");
-  $("prog").innerHTML=list.map(t=>`<img src="scenes/orchid-pink.webp" alt="" class="${t.done?"on":""}${t.main?" m":""}">`).join("");
+  $("prog").innerHTML=list.map(t=>`<img src="scenes/orchid-wine.webp" alt="" class="${t.done?"on":""}${t.main?" m":""}">`).join("");
   if(list.length)$("sub").textContent+=` · ${dn} из ${list.length}`;
   $("days").innerHTML=[0,1,2,3,4,5,6].map(i=>{const s=addD(ws,i),l=dayTasks(s);
     return `<button class="d${s===sel&&view==="day"?" on":""}${s===today()?" td":""}" data-d="${s}">${WD[i]}<b>${parse(s).getDate()}</b><span class="dots">${l.slice(0,4).map(t=>`<i class="${t.main?"m":""}"></i>`).join("")}</span></button>`}).join("");
@@ -343,20 +343,20 @@ const MONN=["Январь","Февраль","Март","Апрель","Май","
 const dEntry=d=>diary[d]||{};
 async function saveDiary(d,patch){const e={...dEntry(d),...patch,kind:"diary",date:d,updatedAt:new Date().toISOString()};delete e.id;diary[d]=e;return save("zzdiary-"+d,e)}
 function moodHTML(){const e=dEntry(sel),f=e.feels||[];
-  return `<h2>Как ты ${sel===today()?"сегодня":"в этот день"}?</h2><div class="moods">${MOODS.map(([n,w])=>`<button type="button" class="mo${e.mood===n?" on":""}" data-mood="${n}" aria-pressed="${e.mood===n}"><img src="scenes/orchid-pink.webp" alt="" class="mf m${n}"><span>${w}</span></button>`).join("")}</div>
-  <div class="chips feels">${FEELS.map(x=>`<button type="button" class="chip${f.includes(x)?" on":""}" data-feel="${x}" style="--c:#6b545c">${x}</button>`).join("")}</div>`}
+  return `<h2>Как ты ${sel===today()?"сегодня":"в этот день"}?</h2><div class="moods">${MOODS.map(([n,w])=>`<button type="button" class="mo${e.mood===n?" on":""}" data-mood="${n}" aria-pressed="${e.mood===n}"><img src="scenes/orchid-wine.webp" alt="" class="mf m${n}"><span>${w}</span></button>`).join("")}</div>
+  <div class="chips feels">${FEELS.map(x=>`<button type="button" class="chip${f.includes(x)?" on":""}" data-feel="${x}" style="--c:#6a2c39">${x}</button>`).join("")}</div>`}
 function monthHTML(){
   const d=parse(sel),y=d.getFullYear(),m=d.getMonth(),n=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7,k=ymd(d).slice(0,7);
   let c="";for(let i=0;i<off;i++)c+="<span></span>";
   for(let i=1;i<=n;i++){const s=ymd(new Date(y,m,i)),e=diary[s];
-    c+=`<button type="button" class="mc${s===sel?" on":""}${s===today()?" td":""}" data-dd="${s}" aria-label="${i} ${MON[m]}">${e&&e.mood?`<img src="scenes/orchid-pink.webp" alt="" class="mf m${e.mood}">`:""}<b>${i}</b>${e&&e.text&&!e.mood?"<i></i>":""}</button>`}
+    c+=`<button type="button" class="mc${s===sel?" on":""}${s===today()?" td":""}" data-dd="${s}" aria-label="${i} ${MON[m]}">${e&&e.mood?`<img src="scenes/orchid-wine.webp" alt="" class="mf m${e.mood}">`:""}<b>${i}</b>${e&&e.text&&!e.mood?"<i></i>":""}</button>`}
   const cnt=MOODS.map(([q,w])=>[q,w,Object.values(diary).filter(e=>(e.date||"").slice(0,7)===k&&e.mood===q).length]).filter(x=>x[2]);
-  return `<h2>${MONN[m]} настроений</h2><div class="mgrid">${WD.map(w=>`<span class="wh">${w}</span>`).join("")}${c}</div>${cnt.length?`<div class="mleg">${cnt.map(([q,w,c])=>`<span><img src="scenes/orchid-pink.webp" alt="" class="mf m${q}">${w} · ${c}</span>`).join("")}</div>`:""}`}
+  return `<h2>${MONN[m]} настроений</h2><div class="mgrid">${WD.map(w=>`<span class="wh">${w}</span>`).join("")}${c}</div>${cnt.length?`<div class="mleg">${cnt.map(([q,w,c])=>`<span><img src="scenes/orchid-wine.webp" alt="" class="mf m${q}">${w} · ${c}</span>`).join("")}</div>`:""}`}
 function recentHTML(){const l=Object.values(diary).filter(e=>e.text&&e.text.trim()&&e.date!==sel).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
-  return l.length?`<h2>Прошлые записи</h2>${l.map(e=>`<button type="button" class="pe" data-dd="${e.date}"><span class="pd">${e.mood?`<img src="scenes/orchid-pink.webp" alt="" class="mf m${e.mood}">`:""}${parse(e.date).getDate()} ${MON[parse(e.date).getMonth()]}</span><span class="px">${esc(e.text.trim().slice(0,160))}${e.text.trim().length>160?"…":""}</span></button>`).join("")}`:""}
+  return l.length?`<h2>Прошлые записи</h2>${l.map(e=>`<button type="button" class="pe" data-dd="${e.date}"><span class="pd">${e.mood?`<img src="scenes/orchid-wine.webp" alt="" class="mf m${e.mood}">`:""}${parse(e.date).getDate()} ${MON[parse(e.date).getMonth()]}</span><span class="px">${esc(e.text.trim().slice(0,160))}${e.text.trim().length>160?"…":""}</span></button>`).join("")}`:""}
 // diary board: a borderless canvas per day where she places notes, photos and stickers
 const EMO=["🌸","🕯️","🌙","✨","🖤","🤍","🍷","🎀","🦋","📖","☕","🌹","💋","🔮","🪞","🍓","🫧","🌷","⭐","💌","🧸","🍰","🌿","🍵","🕊️","💫","🌕","🥀","🎧","📷","🩰","💄","🍒","🐚","🫶","💭"];
-const STK=["stickers/svecha.webp","stickers/svecha2.webp","stickers/sakura.webp","stickers/luna.webp","stickers/chai.webp","stickers/duhi.webp","stickers/roza.webp","stickers/babochka.webp","stickers/kniga.webp","stickers/zerkalo.webp","stickers/bant.webp","stickers/klubnika.webp","stickers/vino.webp","scenes/orchid.webp","scenes/orchid-pink.webp","flower.png","branch.png"];
+const STK=["stickers/svecha.webp","stickers/svecha2.webp","stickers/sakura.webp","stickers/luna.webp","stickers/chai.webp","stickers/duhi.webp","stickers/roza.webp","stickers/babochka.webp","stickers/kniga.webp","stickers/zerkalo.webp","stickers/bant.webp","stickers/klubnika.webp","stickers/vino.webp","scenes/orchid.webp","scenes/orchid-wine.webp","flower.png","branch.png"];
 const TSTY=4;
 let dimgs={};
 const B={d:null,items:[],tx:0,ty:0,s:1,sel:null,ptrs:new Map(),mode:null,st:null,edit:null,timer:null,dirty:false,moved:false,wasSel:false};
@@ -500,7 +500,7 @@ function headFood(ws){
   for(const i of["nDay","nWeek","nDiary"])$(i).classList.remove("on");
   $("aff").textContent="Забота о себе, а не экзамен";
   const k=fTot(fItems(sel)).k,g=fcfg.goal;
-  $("prog").innerHTML=g?Array.from({length:10},(_,i)=>`<img src="scenes/orchid-pink.webp" alt="" class="${k>=g*(i+.5)/10?"on":""}">`).join(""):"";
+  $("prog").innerHTML=g?Array.from({length:10},(_,i)=>`<img src="scenes/orchid-wine.webp" alt="" class="${k>=g*(i+.5)/10?"on":""}">`).join(""):"";
   $("days").innerHTML=[0,1,2,3,4,5,6].map(i=>{const s=addD(ws,i),n=Math.round(fTot(fItems(s)).k);
     return `<button class="d${s===sel?" on":""}${s===today()?" td":""}" data-d="${s}">${WD[i]}<b>${parse(s).getDate()}</b><span class="dk">${n||""}</span></button>`}).join("");
 }
@@ -513,7 +513,7 @@ function renderFood(v){
     <div class="bju"><span>Белки <b>${fmtN(t.p)} г</b></span><span>Жиры <b>${fmtN(t.f)} г</b></span><span>Углеводы <b>${fmtN(t.c)} г</b></span></div>
     <button type="button" class="flink" data-goal>${g?"Изменить ориентир":"Посчитать мой ориентир на день"}</button></div>`+
     (l.length?MEALS.map(m=>{const r=l.filter(x=>x.m===m);return r.length?`<h2>${m}<span class="hk">${fmtN(fTot(r).k)} ккал</span></h2>${r.map(x=>`<button type="button" class="fi" data-fi="${esc(x.id)}"><span class="tt">${esc(x.n)}<small>${esc(fAmt(x))}</small></span><span class="kc">${x.k==null?"?":fmtN(x.k)}</span></button>`).join("")}`:""}).join("")
-      :`<p class="empty">Пока ничего не записано.<br>Нажми + и напиши, что съела.<img src="scenes/orchid-pink.webp" alt="" aria-hidden="true"></p>`)+
+      :`<p class="empty">Пока ничего не записано.<br>Нажми + и напиши, что съела.<img src="scenes/orchid-wine.webp" alt="" aria-hidden="true"></p>`)+
     `<p class="fnote">${unk?"Блюда со знаком «?» в сумму не входят: нажми на них, чтобы вписать калории. ":""}${days.length>1?`В среднем за эту неделю ${fmtN(days.reduce((a,b)=>a+b,0)/days.length)} ккал в день, записано дней: ${days.length}. `:""}${l.length?"Калории примерные: порции и рецепты у всех разные.":""}</p>`;
 }
 let cart=[],fEdit=null,fMeal="",fDay="";
@@ -608,7 +608,7 @@ $("glF").onsubmit=e=>{e.preventDefault();const g=Math.round(+$("gG").value);
   closeGoal();saveCfg({goal:g,body:{h:+$("gH").value||0,w:+$("gW").value||0,a:+$("gA").value||0,act:gAct}})};
 function dayHTML(){
   const l=dayTasks(sel),m=l.filter(t=>t.main),r=l.filter(t=>!t.main),timed=r.filter(t=>t.time),free=r.filter(t=>!t.time);
-  if(!l.length)return `<p class="empty">Тихий день, как утро в тумане.<br>Можно оставить его пустым или добавить одно дело.<img src="scenes/orchid-pink.webp" alt="" aria-hidden="true"></p>`;
+  if(!l.length)return `<p class="empty">Тихий день, как утро в тумане.<br>Можно оставить его пустым или добавить одно дело.<img src="scenes/orchid-wine.webp" alt="" aria-hidden="true"></p>`;
   return (m.length?`<div class="main"><div class="lbl">ГЛАВНОЕ</div><ul>${m.map(item).join("")}</ul></div>`:"")+
     (timed.length?`<h2>По времени</h2><ul>${timed.map(item).join("")}</ul>`:"")+
     (free.length?`<h2>В течение дня</h2><ul>${free.map(item).join("")}</ul>`:"");
